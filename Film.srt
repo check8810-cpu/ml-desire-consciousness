@@ -1,0 +1,4747 @@
+1
+00:00:00,033 --> 00:00:01,967
+From the essence of machine learning,
+
+2
+00:00:01,967 --> 00:00:05,567
+to the evolution of life and the origins of desire,
+
+3
+00:00:05,567 --> 00:00:09,967
+to the dialectic between human thought and civilization—
+
+4
+00:00:09,967 --> 00:00:13,733
+in this video, I want to rethink three questions with you.
+
+5
+00:00:14,567 --> 00:00:17,967
+Does today's artificial intelligence truly have consciousness?
+
+6
+00:00:17,967 --> 00:00:21,300
+And where does our own human consciousness come from?
+
+7
+00:00:21,300 --> 00:00:25,900
+Emotion, reason, morality, even the courage to die for a belief,
+
+8
+00:00:25,900 --> 00:00:28,667
+along with our laziness, cunning, and arrogance—
+
+9
+00:00:28,667 --> 00:00:31,500
+these traits we once believed belonged to humans alone,
+
+10
+00:00:31,500 --> 00:00:34,633
+could artificial intelligence one day possess them too?
+
+11
+00:00:35,500 --> 00:00:37,933
+Let's start with a very specific feeling.
+
+12
+00:00:37,933 --> 00:00:41,600
+Can an AI understand why one person cares about another?
+
+13
+00:00:41,600 --> 00:00:44,533
+And could it ever care about someone itself?
+
+14
+00:00:44,533 --> 00:00:47,233
+To answer that, we first need to figure out two things.
+
+15
+00:00:47,833 --> 00:00:51,133
+What can a model learn from the data humans leave behind?
+
+16
+00:00:51,133 --> 00:00:55,467
+And how do humans themselves ever come to care about anything?
+
+17
+00:00:56,467 --> 00:01:01,567
+At its core, machine learning asks a model to study vast amounts of observable data,
+
+18
+00:01:01,567 --> 00:01:04,200
+and learn the underlying rules that generated it.
+
+19
+00:01:04,700 --> 00:01:09,833
+Take Othello. At the start, four discs are already placed at the center of the board.
+
+20
+00:01:09,833 --> 00:01:11,833
+Number the remaining 60 squares,
+
+21
+00:01:11,833 --> 00:01:15,300
+and every move can be recorded as a single number.
+
+22
+00:01:15,300 --> 00:01:19,700
+The resulting game record is a form of observable data.
+
+23
+00:01:19,700 --> 00:01:24,767
+If we show a model only game records like this, without teaching a single rule,
+
+24
+00:01:24,767 --> 00:01:27,733
+can it learn the rules of Othello on its own?
+
+25
+00:01:28,300 --> 00:01:32,000
+To make a move, your new disc and one of your existing discs
+
+26
+00:01:32,000 --> 00:01:37,600
+must trap one or more of your opponent's discs in a straight, unbroken line.
+
+27
+00:01:37,600 --> 00:01:40,167
+Every trapped disc flips to your color.
+
+28
+00:01:40,167 --> 00:01:45,900
+On the first move, Black plays square 27, and the white disc in the middle flips to black.
+
+29
+00:01:45,900 --> 00:01:48,533
+Only then can White play square 19,
+
+30
+00:01:48,533 --> 00:01:51,767
+trapping it diagonally and flipping it back to white.
+
+31
+00:01:52,267 --> 00:01:56,900
+The game record lists only 27 and 19—nothing about any flip.
+
+32
+00:01:56,900 --> 00:01:59,600
+Yet if that white disc hadn't flipped to black,
+
+33
+00:01:59,600 --> 00:02:02,833
+White's move at 19 wouldn't trap a single black disc.
+
+34
+00:02:02,833 --> 00:02:05,033
+That move wouldn't even be legal.
+
+35
+00:02:05,033 --> 00:02:08,800
+That single flip decides whether 19 can follow 27.
+
+36
+00:02:09,600 --> 00:02:13,967
+Researchers had a program that knew the rules play 20 million games of Othello.
+
+37
+00:02:13,967 --> 00:02:17,733
+At every turn, it picked one of the legal moves at random.
+
+38
+00:02:17,733 --> 00:02:20,433
+They then trained a model on those game records.
+
+39
+00:02:20,433 --> 00:02:25,667
+The model saw only the numbers played so far, and its job was to predict the next one.
+
+40
+00:02:26,100 --> 00:02:30,500
+Back to the same game. After 27 and 19, it's Black's turn.
+
+41
+00:02:30,500 --> 00:02:33,500
+By the rules, Black has four legal squares.
+
+42
+00:02:33,500 --> 00:02:37,167
+When making a prediction, though, nobody narrows it down to those four.
+
+43
+00:02:37,167 --> 00:02:41,200
+The model must assign a probability to all 60 numbers,
+
+44
+00:02:41,200 --> 00:02:44,733
+including 27 and 19, which have already been played.
+
+45
+00:02:45,067 --> 00:02:47,700
+In this game, the program played 34.
+
+46
+00:02:47,700 --> 00:02:52,567
+The lower the probability the model gave to 34, the larger the prediction error.
+
+47
+00:02:52,567 --> 00:02:57,033
+Based on that error, the training program adjusts the numbers inside the model.
+
+48
+00:02:57,033 --> 00:02:59,667
+Those numbers are called parameters.
+
+49
+00:02:59,667 --> 00:03:02,500
+This single game showed the model only one move.
+
+50
+00:03:02,500 --> 00:03:05,900
+How could it ever know that the other three squares are legal too?
+
+51
+00:03:06,400 --> 00:03:09,967
+The same opening appears again and again across many games.
+
+52
+00:03:09,967 --> 00:03:14,867
+Any of those four squares can be chosen, while the other 56 never appear once.
+
+53
+00:03:14,867 --> 00:03:18,167
+All probabilities must add up to 100 percent.
+
+54
+00:03:18,167 --> 00:03:22,633
+The more you put on those 56 squares, the less remains for these four.
+
+55
+00:03:22,633 --> 00:03:27,933
+More importantly, the model learns all 20 million games with a single set of parameters.
+
+56
+00:03:27,933 --> 00:03:33,267
+Board positions vary endlessly, yet the rules for placing and flipping never change.
+
+57
+00:03:33,267 --> 00:03:38,167
+By learning to deduce the board from past moves and tell which squares are legal,
+
+58
+00:03:38,167 --> 00:03:42,200
+it can reduce prediction error across countless different positions.
+
+59
+00:03:42,733 --> 00:03:47,133
+Once training finishes, we feed 27 and 19 into the model.
+
+60
+00:03:47,133 --> 00:03:50,933
+Nearly all of its probability concentrates on just four numbers.
+
+61
+00:03:50,933 --> 00:03:54,367
+Check the board, and those are the exact four legal squares.
+
+62
+00:03:54,367 --> 00:03:58,600
+It favors square 11 most, though the actual move here was 34.
+
+63
+00:03:58,600 --> 00:04:02,467
+It guessed wrong, yet its choice still follows the rules.
+
+64
+00:04:02,467 --> 00:04:05,467
+Researchers then tested the model on a fresh set of games.
+
+65
+00:04:05,467 --> 00:04:08,433
+On average, out of every 10,000 predictions,
+
+66
+00:04:08,433 --> 00:04:11,667
+its top choice broke the rules only about once.
+
+67
+00:04:12,267 --> 00:04:16,933
+So did the model also compute the flips left out of the game record?
+
+68
+00:04:16,933 --> 00:04:21,900
+With every move it reads, the model computes a new set of internal numbers.
+
+69
+00:04:21,900 --> 00:04:23,633
+We freeze the trained model,
+
+70
+00:04:23,633 --> 00:04:28,200
+pair the numbers it computes at each step with the real board at that moment,
+
+71
+00:04:28,200 --> 00:04:31,567
+and use those pairs to train a separate board reader.
+
+72
+00:04:31,900 --> 00:04:36,300
+Now try a new game. The board reader gets only the numbers from the model.
+
+73
+00:04:36,300 --> 00:04:40,267
+On the left is the real board. On the right is the board it reads out.
+
+74
+00:04:40,267 --> 00:04:42,100
+Watch this disc in the middle.
+
+75
+00:04:42,100 --> 00:04:46,400
+When the model reads 27, the disc on the right turns black too.
+
+76
+00:04:46,400 --> 00:04:49,567
+When it reads 19, it flips right back to white.
+
+77
+00:04:50,133 --> 00:04:55,133
+We took another 256 games and checked the first 46 moves of each.
+
+78
+00:04:55,133 --> 00:04:58,767
+Black, white, or empty—if even a single square came out wrong,
+
+79
+00:04:58,767 --> 00:05:01,867
+that board didn't count as fully reconstructed.
+
+80
+00:05:01,867 --> 00:05:07,533
+The result: on nearly 93 percent of boards, all 64 squares came out right.
+
+81
+00:05:08,167 --> 00:05:10,000
+Back to our opening question.
+
+82
+00:05:10,000 --> 00:05:13,033
+Nobody ever taught this model the rules of Othello.
+
+83
+00:05:13,033 --> 00:05:16,133
+Yet just to predict the next move, from game records alone,
+
+84
+00:05:16,133 --> 00:05:20,067
+it learned which squares are legal and which discs flip.
+
+85
+00:05:20,067 --> 00:05:25,800
+That is what it means to learn, from observable data, the underlying rules that generated it.
+
+86
+00:05:26,700 --> 00:05:29,733
+Now that it knows the rules, is it any good at playing?
+
+87
+00:05:29,733 --> 00:05:33,633
+In Othello, once neither player can move, whoever has more discs wins.
+
+88
+00:05:33,633 --> 00:05:38,500
+We had this model play 1,024 games against a random program.
+
+89
+00:05:38,500 --> 00:05:42,900
+To ensure every game ran to the end, the model made its prediction on each turn,
+
+90
+00:05:42,900 --> 00:05:46,833
+and the match program picked its highest-probability legal move.
+
+91
+00:05:46,833 --> 00:05:51,533
+The model won 494 games and lost 491.
+
+92
+00:05:51,533 --> 00:05:54,800
+Against a random opponent, it showed no clear advantage.
+
+93
+00:05:55,200 --> 00:05:57,433
+That result makes complete sense.
+
+94
+00:05:57,433 --> 00:06:00,433
+Flips change which squares are legal next.
+
+95
+00:06:00,433 --> 00:06:05,433
+Which move helps you win, however, never affected what the random program chose.
+
+96
+00:06:05,433 --> 00:06:08,667
+Even if we reversed the goal so that fewer discs won,
+
+97
+00:06:08,667 --> 00:06:11,033
+the program would play the exact same way.
+
+98
+00:06:11,033 --> 00:06:14,200
+And the game records never say who won.
+
+99
+00:06:14,200 --> 00:06:18,400
+From moves alone, the model has no way to tell what winning even means.
+
+100
+00:06:19,167 --> 00:06:21,567
+Now switch to two human tournament players.
+
+101
+00:06:21,567 --> 00:06:26,233
+Same board, same rules, and game records that still list only the moves.
+
+102
+00:06:26,233 --> 00:06:28,433
+Except these players want to win.
+
+103
+00:06:28,433 --> 00:06:32,300
+A player compares options, anticipates how the opponent will respond,
+
+104
+00:06:32,300 --> 00:06:35,000
+and chooses the move they think favors them most.
+
+105
+00:06:35,000 --> 00:06:37,733
+The rules decide which numbers can appear.
+
+106
+00:06:37,733 --> 00:06:41,867
+The player's desire and judgment shape which one actually does.
+
+107
+00:06:42,367 --> 00:06:46,333
+Researchers trained a second model on human tournament records.
+
+108
+00:06:46,333 --> 00:06:50,833
+The task was identical: predict the next move from the moves before it.
+
+109
+00:06:50,833 --> 00:06:53,967
+Feed in the same 27 and 19.
+
+110
+00:06:53,967 --> 00:06:58,300
+The first model gives all four squares roughly equal probability.
+
+111
+00:06:58,300 --> 00:07:03,900
+The second model puts nearly 97 percent of its probability on square 20.
+
+112
+00:07:03,900 --> 00:07:06,667
+Do human players really choose like that?
+
+113
+00:07:06,667 --> 00:07:09,600
+We checked three years of tournament records.
+
+114
+00:07:09,600 --> 00:07:14,600
+In this position, players chose square 20 nearly 97 percent of the time.
+
+115
+00:07:15,000 --> 00:07:18,333
+Neither flips nor winning are written in the game record.
+
+116
+00:07:18,333 --> 00:07:20,500
+Why can a model learn some things from it,
+
+117
+00:07:20,500 --> 00:07:23,033
+while others remain completely invisible?
+
+118
+00:07:23,033 --> 00:07:25,567
+We can start with one simple question.
+
+119
+00:07:25,567 --> 00:07:28,433
+If you changed it, would the record left behind
+
+120
+00:07:28,433 --> 00:07:29,800
+change along with it?
+
+121
+00:07:30,567 --> 00:07:35,733
+The Othello model saw only a string of numbers, yet we could read a board out of it.
+
+122
+00:07:35,733 --> 00:07:38,733
+So by studying vast amounts of human text,
+
+123
+00:07:38,733 --> 00:07:42,700
+how much about the rules of the real world can a model learn?
+
+124
+00:07:42,700 --> 00:07:46,767
+During training, a large language model has one basic task:
+
+125
+00:07:46,767 --> 00:07:50,100
+given the text so far, predict the next word.
+
+126
+00:07:50,100 --> 00:07:54,533
+When people say how far apart two cities are, or which one lies farther north,
+
+127
+00:07:54,533 --> 00:07:57,833
+those descriptions are shaped by their real locations.
+
+128
+00:07:57,833 --> 00:08:02,567
+To predict those words, did the model learn the spatial relationships between places?
+
+129
+00:08:03,067 --> 00:08:07,067
+Two researchers used a method very similar to reading the board.
+
+130
+00:08:07,067 --> 00:08:12,000
+They fed place names, one by one, into a trained large language model.
+
+131
+00:08:12,000 --> 00:08:16,800
+After each name, they extracted a set of numbers from the same internal layer.
+
+132
+00:08:16,800 --> 00:08:22,467
+They took a subset of places, paired those numbers with true latitude and longitude,
+
+133
+00:08:22,467 --> 00:08:25,167
+and trained a separate readout program.
+
+134
+00:08:25,167 --> 00:08:29,633
+Next, they switched to a fresh set of places the readout program had never seen.
+
+135
+00:08:29,633 --> 00:08:34,900
+Given only the model's numbers, it had to estimate their latitude and longitude.
+
+136
+00:08:35,367 --> 00:08:39,133
+Plot every estimated location, and you get this map.
+
+137
+00:08:39,133 --> 00:08:43,433
+Each dot is a place, colored by the continent it actually belongs to.
+
+138
+00:08:43,433 --> 00:08:48,933
+Here in the center, the green dots are in Europe, and the orange ones are in Africa.
+
+139
+00:08:48,933 --> 00:08:51,533
+Now overlay the real coastlines.
+
+140
+00:08:51,533 --> 00:08:53,500
+Many of the dots are off the mark.
+
+141
+00:08:53,500 --> 00:08:57,833
+Yet the rough relative layout of the continents is already recognizable.
+
+142
+00:08:57,833 --> 00:09:02,267
+The numbers inside a language model really do contain real-world geography.
+
+143
+00:09:03,200 --> 00:09:06,200
+Think back to that game record listing nothing but moves.
+
+144
+00:09:06,200 --> 00:09:10,333
+It held both the rules of the board and the choices players made to win.
+
+145
+00:09:10,333 --> 00:09:13,000
+When a person describes the world in words,
+
+146
+00:09:13,000 --> 00:09:17,000
+what they notice, how they make sense of it, what they choose to say—
+
+147
+00:09:17,000 --> 00:09:20,833
+all of it is shaped by their desires, emotions, and judgment.
+
+148
+00:09:21,267 --> 00:09:24,967
+That makes human language a very special kind of training data.
+
+149
+00:09:24,967 --> 00:09:27,200
+It holds our descriptions of the world,
+
+150
+00:09:27,200 --> 00:09:30,800
+and also what comes from knowing the world, making judgments,
+
+151
+00:09:30,800 --> 00:09:34,700
+and forming desires—the traces all of that leaves behind.
+
+152
+00:09:35,467 --> 00:09:39,767
+Earlier, we explained a player's moves by saying, "They want to win."
+
+153
+00:09:39,767 --> 00:09:43,300
+But why does a person want to win a game in the first place?
+
+154
+00:09:44,700 --> 00:09:48,100
+Someone who wants to win a game may want to prove their skill.
+
+155
+00:09:48,100 --> 00:09:50,400
+Why do they want to prove themselves?
+
+156
+00:09:50,400 --> 00:09:53,500
+Perhaps to earn recognition from others.
+
+157
+00:09:53,500 --> 00:09:55,567
+Then why do they want that recognition?
+
+158
+00:09:56,100 --> 00:09:58,367
+Notice that we keep using one desire
+
+159
+00:09:58,367 --> 00:09:59,633
+to explain another.
+
+160
+00:09:59,633 --> 00:10:02,733
+That can explain why someone cares about this game.
+
+161
+00:10:02,733 --> 00:10:05,267
+Yet every time, we have already assumed
+
+162
+00:10:05,267 --> 00:10:06,900
+that they care about something.
+
+163
+00:10:07,367 --> 00:10:09,933
+To understand how people come to have desires,
+
+164
+00:10:09,933 --> 00:10:12,233
+we can ask a different question.
+
+165
+00:10:12,233 --> 00:10:15,333
+Does every single part that makes up a desire
+
+166
+00:10:15,333 --> 00:10:17,633
+have to be a desire itself?
+
+167
+00:10:18,800 --> 00:10:20,900
+Let's start with a simple response.
+
+168
+00:10:20,900 --> 00:10:23,100
+As E. coli swims through water,
+
+169
+00:10:23,100 --> 00:10:25,900
+it moves straight for a while, then turns.
+
+170
+00:10:25,900 --> 00:10:28,433
+If the water contains a nutrient that attracts it,
+
+171
+00:10:28,433 --> 00:10:32,467
+how often it turns depends on how the surrounding concentration changes.
+
+172
+00:10:33,100 --> 00:10:38,933
+Look at these two bacteria, surrounded by the exact same nutrient concentration.
+
+173
+00:10:38,933 --> 00:10:42,167
+One is swimming in from a lower concentration.
+
+174
+00:10:42,167 --> 00:10:46,567
+Since the concentration is higher than a moment ago, it turns less often.
+
+175
+00:10:46,567 --> 00:10:49,600
+The other is swimming in from a higher concentration.
+
+176
+00:10:49,600 --> 00:10:54,000
+Since the concentration is lower than a moment ago, it is more likely to turn.
+
+177
+00:10:54,633 --> 00:10:57,633
+As a result, bacteria that happen to swim toward food
+
+178
+00:10:57,633 --> 00:11:00,567
+tend to keep swimming in that direction longer.
+
+179
+00:11:00,567 --> 00:11:03,033
+Each new turn is still largely random.
+
+180
+00:11:03,033 --> 00:11:05,033
+Yet over time, more and more bacteria
+
+181
+00:11:05,033 --> 00:11:06,767
+gather where nutrients are abundant.
+
+182
+00:11:07,400 --> 00:11:10,167
+Where does a response like this come from?
+
+183
+00:11:10,167 --> 00:11:14,833
+Suppose a mutation makes some bacteria more sensitive to concentration changes.
+
+184
+00:11:14,833 --> 00:11:16,767
+If that difference can be inherited,
+
+185
+00:11:16,767 --> 00:11:19,567
+and helps them leave more offspring on average,
+
+186
+00:11:19,567 --> 00:11:24,000
+then over many generations, this response can become widespread.
+
+187
+00:11:24,000 --> 00:11:27,867
+To explain all this, we never need to assume the bacteria want to survive.
+
+188
+00:11:28,667 --> 00:11:32,433
+Some animals, however, are not born knowing how to find food.
+
+189
+00:11:32,433 --> 00:11:36,433
+Through trial and error, they must learn to forage on their own.
+
+190
+00:11:36,433 --> 00:11:39,433
+If foraging is a skill each animal has to learn,
+
+191
+00:11:39,433 --> 00:11:42,833
+can evolution still shape what they end up learning?
+
+192
+00:11:43,800 --> 00:11:47,400
+Two researchers ran an experiment inside a computer.
+
+193
+00:11:47,400 --> 00:11:50,233
+They placed food across a virtual arena,
+
+194
+00:11:50,233 --> 00:11:54,000
+along with 50 small programs that could move and learn.
+
+195
+00:11:54,000 --> 00:11:56,467
+Let's call them digital organisms.
+
+196
+00:11:56,467 --> 00:11:58,467
+They can sense food ahead of them,
+
+197
+00:11:58,467 --> 00:12:00,767
+and eat it by touching it head-on.
+
+198
+00:12:01,367 --> 00:12:05,567
+To understand this experiment, we first need to separate two things.
+
+199
+00:12:05,567 --> 00:12:09,300
+One is energy, and the other is score.
+
+200
+00:12:09,300 --> 00:12:14,733
+Staying alive costs a digital organism energy, and moving costs extra.
+
+201
+00:12:14,733 --> 00:12:17,133
+Eating food replenishes its energy.
+
+202
+00:12:17,133 --> 00:12:20,433
+At the same age, the more energy it has,
+
+203
+00:12:20,433 --> 00:12:25,467
+the lower its risk of dying, and the greater its chance of leaving offspring.
+
+204
+00:12:25,967 --> 00:12:27,367
+Then what is the score for?
+
+205
+00:12:27,367 --> 00:12:31,567
+Each digital organism uses its score to learn how to act.
+
+206
+00:12:31,567 --> 00:12:34,700
+Whichever behavior brings a higher total score over time
+
+207
+00:12:34,700 --> 00:12:37,033
+is the behavior it is more likely to learn.
+
+208
+00:12:37,033 --> 00:12:40,100
+In this experiment, moving affects the score,
+
+209
+00:12:40,100 --> 00:12:42,533
+and eating food affects the score too.
+
+210
+00:12:43,033 --> 00:12:46,333
+But does eating food add points, or subtract them?
+
+211
+00:12:46,333 --> 00:12:51,500
+In the first generation, each organism's scoring rule is chosen at random.
+
+212
+00:12:51,500 --> 00:12:55,000
+Suppose A and B each eat the exact same piece of food.
+
+213
+00:12:55,000 --> 00:12:57,267
+Both of them replenish their energy.
+
+214
+00:12:57,267 --> 00:13:01,667
+Yet for eating itself, A might gain points while B loses them.
+
+215
+00:13:01,667 --> 00:13:05,667
+For any individual, that value never changes throughout its life.
+
+216
+00:13:06,333 --> 00:13:08,033
+Now look at the next generation.
+
+217
+00:13:08,033 --> 00:13:10,067
+When a digital organism has an offspring,
+
+218
+00:13:10,067 --> 00:13:12,533
+it passes on part of its own energy.
+
+219
+00:13:12,533 --> 00:13:17,200
+The offspring also inherits its scoring rule, though the values can shift.
+
+220
+00:13:17,200 --> 00:13:21,933
+But the foraging skills one generation learned, the next must learn from scratch.
+
+221
+00:13:22,467 --> 00:13:26,333
+In that setup, which scoring rules are more likely to be passed on?
+
+222
+00:13:26,333 --> 00:13:31,133
+Organisms that gain points for eating learn more easily to seek out food.
+
+223
+00:13:31,133 --> 00:13:32,767
+If that brings them more energy,
+
+224
+00:13:32,767 --> 00:13:35,000
+and they leave more offspring on average,
+
+225
+00:13:35,000 --> 00:13:38,133
+then among the scoring rules passed to the next generation,
+
+226
+00:13:38,133 --> 00:13:41,700
+those that give points for eating will make up a larger share.
+
+227
+00:13:42,367 --> 00:13:46,267
+The researchers ran five simulations under the exact same conditions.
+
+228
+00:13:46,267 --> 00:13:50,300
+Each run lasted 300 to 400 generations.
+
+229
+00:13:50,300 --> 00:13:53,667
+From each run, they took the last 5,000 organisms born
+
+230
+00:13:53,667 --> 00:13:55,867
+and plotted them on this chart.
+
+231
+00:13:55,867 --> 00:14:01,133
+Each dot is one digital organism, and the five colors represent the five runs.
+
+232
+00:14:01,133 --> 00:14:02,833
+Look at the line in the middle.
+
+233
+00:14:02,833 --> 00:14:07,467
+To the left, eating loses points. To the right, eating gains points.
+
+234
+00:14:07,467 --> 00:14:11,167
+Across all five runs, the vast majority of dots fall on the right.
+
+235
+00:14:11,867 --> 00:14:14,167
+Now we can answer our earlier question.
+
+236
+00:14:14,167 --> 00:14:18,367
+That food supplies energy was set by the researchers in advance.
+
+237
+00:14:18,367 --> 00:14:20,867
+Yet getting a reward for eating food,
+
+238
+00:14:20,867 --> 00:14:25,300
+that link only became widespread through generations of selection.
+
+239
+00:14:25,300 --> 00:14:27,567
+Evolution shaped what brings a reward,
+
+240
+00:14:27,567 --> 00:14:32,333
+and thereby shaped what each organism is more likely to learn in its lifetime.
+
+241
+00:14:33,267 --> 00:14:35,500
+Let's isolate this single link.
+
+242
+00:14:35,500 --> 00:14:37,600
+Eat food, receive a reward.
+
+243
+00:14:37,600 --> 00:14:42,200
+It shapes which actions the organism is more likely to learn later on.
+
+244
+00:14:42,200 --> 00:14:46,367
+On its own, a single link like this hardly counts as a desire.
+
+245
+00:14:46,367 --> 00:14:49,800
+Yet could it be one of the very pieces that make up a desire?
+
+246
+00:14:50,400 --> 00:14:52,233
+Let's put forward a conjecture.
+
+247
+00:14:52,233 --> 00:14:57,033
+The elements that make up a desire need not have any desire of their own.
+
+248
+00:14:57,033 --> 00:15:00,167
+The logical relations that help form a desire,
+
+249
+00:15:00,167 --> 00:15:02,400
+we'll call desire-units.
+
+250
+00:15:02,400 --> 00:15:05,200
+Whether a relation counts as a desire-unit
+
+251
+00:15:05,200 --> 00:15:08,233
+depends on the role it plays within the larger structure.
+
+252
+00:15:08,233 --> 00:15:12,900
+And it, too, may be shaped by many other relations working together.
+
+253
+00:15:13,433 --> 00:15:16,467
+In fact, taken on its own, a single relation
+
+254
+00:15:16,467 --> 00:15:19,167
+need not carry any preference at all.
+
+255
+00:15:19,167 --> 00:15:22,733
+Knowing, for instance, that an opponent never goes easy on you
+
+256
+00:15:22,733 --> 00:15:26,167
+does not by itself tell us whether you want to play them.
+
+257
+00:15:26,167 --> 00:15:28,433
+Yet if you want to test your own skill,
+
+258
+00:15:28,433 --> 00:15:33,300
+the fact that they never go easy can become the very reason you want to face them.
+
+259
+00:15:33,800 --> 00:15:36,133
+What about human desire, then?
+
+260
+00:15:36,133 --> 00:15:40,600
+From birth, our bodies carry regulatory mechanisms left by evolution,
+
+261
+00:15:40,600 --> 00:15:44,033
+making some responses naturally easier to learn.
+
+262
+00:15:44,033 --> 00:15:46,300
+At the same time, the society we live in
+
+263
+00:15:46,300 --> 00:15:50,267
+already has language, rules, and shared judgments of good and bad.
+
+264
+00:15:50,767 --> 00:15:52,667
+Take Othello, for example.
+
+265
+00:15:52,667 --> 00:15:56,833
+By convention, whoever has more discs at the end wins.
+
+266
+00:15:56,833 --> 00:16:00,700
+Only with that rule does winning a game exist at all.
+
+267
+00:16:00,700 --> 00:16:03,533
+Yet someone can understand that rule completely
+
+268
+00:16:03,533 --> 00:16:06,733
+and still not care at all about winning or losing.
+
+269
+00:16:06,733 --> 00:16:10,567
+How much winning matters to them depends on what they have lived through.
+
+270
+00:16:11,267 --> 00:16:12,933
+Based on where they mainly come from,
+
+271
+00:16:12,933 --> 00:16:16,167
+let's divide human desires into two kinds for now.
+
+272
+00:16:16,167 --> 00:16:21,167
+Those rooted mainly in the body's own regulation, we'll call primal desires.
+
+273
+00:16:21,167 --> 00:16:26,233
+Those shaped mainly by experience, language, and culture, we'll call acquired desires.
+
+274
+00:16:26,233 --> 00:16:29,167
+Wanting to win a game belongs to the second kind.
+
+275
+00:16:29,167 --> 00:16:32,367
+Both kinds of desire can be deeply complex,
+
+276
+00:16:32,367 --> 00:16:36,767
+and both can be built from many desire-units working together.
+
+277
+00:16:37,700 --> 00:16:42,067
+Still, how do so many connections actually work together?
+
+278
+00:16:42,067 --> 00:16:45,067
+Suppose a player feels satisfied when he wins
+
+279
+00:16:45,067 --> 00:16:47,633
+because he believes he has improved.
+
+280
+00:16:47,633 --> 00:16:52,200
+Later, he discovers his opponent has been letting him win on purpose.
+
+281
+00:16:52,200 --> 00:16:56,800
+He still won, yet his satisfaction may drop sharply.
+
+282
+00:16:56,800 --> 00:17:00,600
+Because a victory like that hardly proves he has improved.
+
+283
+00:17:01,133 --> 00:17:03,633
+So how much satisfaction winning brings
+
+284
+00:17:03,633 --> 00:17:06,133
+depends on what else it is connected to.
+
+285
+00:17:06,133 --> 00:17:10,267
+These connections sometimes reinforce one another, and sometimes cancel out.
+
+286
+00:17:10,267 --> 00:17:12,667
+Even without forming any new desire-units,
+
+287
+00:17:12,667 --> 00:17:16,100
+simply shifting the mix and weight of existing connections
+
+288
+00:17:16,100 --> 00:17:18,067
+can change what a person cares about.
+
+289
+00:17:18,700 --> 00:17:21,400
+Other connections only form later on.
+
+290
+00:17:21,400 --> 00:17:24,100
+At first, only after an outcome occurs
+
+291
+00:17:24,100 --> 00:17:27,233
+do we adjust our next action based on it.
+
+292
+00:17:27,233 --> 00:17:31,300
+What if the same signal appears before that outcome every time?
+
+293
+00:17:31,300 --> 00:17:34,167
+After enough repetition, just seeing that signal
+
+294
+00:17:34,167 --> 00:17:37,167
+can make us adjust our action in advance.
+
+295
+00:17:37,167 --> 00:17:42,067
+A new connection has formed, linking the signal directly to the action.
+
+296
+00:17:42,767 --> 00:17:45,167
+Still, how is acting early on a signal
+
+297
+00:17:45,167 --> 00:17:48,933
+different from thinking several moves ahead before placing a disc?
+
+298
+00:17:48,933 --> 00:17:53,567
+What we just saw is: when this situation comes up, do that.
+
+299
+00:17:53,567 --> 00:17:57,467
+From experience, people can also learn another kind of connection.
+
+300
+00:17:57,467 --> 00:18:00,733
+If I do this, what might happen next?
+
+301
+00:18:00,733 --> 00:18:04,833
+After playing many games, for instance, a player gradually learns
+
+302
+00:18:04,833 --> 00:18:07,967
+how an opponent usually responds to a given move.
+
+303
+00:18:07,967 --> 00:18:09,933
+That way, before placing a single disc,
+
+304
+00:18:09,933 --> 00:18:12,233
+he can try out several moves in his mind first.
+
+305
+00:18:12,900 --> 00:18:16,000
+Being able to foresee several outcomes is one thing.
+
+306
+00:18:16,000 --> 00:18:18,767
+But which of those outcomes appeals to him more?
+
+307
+00:18:18,767 --> 00:18:21,067
+Go back to that same player.
+
+308
+00:18:21,067 --> 00:18:24,000
+If feeling he has improved brings him satisfaction,
+
+309
+00:18:24,000 --> 00:18:26,900
+and winning often makes him feel he has improved,
+
+310
+00:18:26,900 --> 00:18:31,067
+then winning itself can become something worth striving for.
+
+311
+00:18:31,067 --> 00:18:34,533
+Now he can both foresee the consequences of his actions
+
+312
+00:18:34,533 --> 00:18:37,800
+and assign different values to those outcomes.
+
+313
+00:18:37,800 --> 00:18:40,133
+When those two come together, what happens?
+
+314
+00:18:40,700 --> 00:18:44,600
+The game has barely begun, and the result is far from decided.
+
+315
+00:18:44,600 --> 00:18:49,467
+Yet he is already watching closely for any opening his opponent leaves,
+
+316
+00:18:49,467 --> 00:18:52,233
+weighing which move gives him a better chance to win,
+
+317
+00:18:52,233 --> 00:18:54,767
+and choosing where to play accordingly.
+
+318
+00:18:54,767 --> 00:19:00,500
+An outcome that has not yet happened is already guiding his choice right now.
+
+319
+00:19:00,500 --> 00:19:02,300
+When we say he wants to win,
+
+320
+00:19:02,300 --> 00:19:07,367
+we mean this orientation, formed by many connections working together.
+
+321
+00:19:08,100 --> 00:19:11,633
+Moreover, what someone cares about shapes the choices they make.
+
+322
+00:19:11,633 --> 00:19:15,300
+Those choices, in turn, change what they encounter and learn next.
+
+323
+00:19:15,300 --> 00:19:19,467
+And those new experiences reshape the existing connections.
+
+324
+00:19:19,467 --> 00:19:22,667
+So when we say one desire gives rise to another,
+
+325
+00:19:22,667 --> 00:19:26,767
+that phrase leaves out a vast amount of what is really going on.
+
+326
+00:19:26,767 --> 00:19:30,233
+Along the way, many desire-units influence one another:
+
+327
+00:19:30,233 --> 00:19:34,333
+some recombine, some shift, and new desire-units take shape.
+
+328
+00:19:35,100 --> 00:19:38,133
+Knowing all this, could we take a person's desire to win
+
+329
+00:19:38,133 --> 00:19:42,133
+and unpack it cleanly, one connection at a time?
+
+330
+00:19:42,133 --> 00:19:44,567
+Freeze time at the moment he wins a game.
+
+331
+00:19:44,567 --> 00:19:47,233
+Let's trace just a single connection.
+
+332
+00:19:47,233 --> 00:19:50,567
+Why does he connect winning with his own improvement?
+
+333
+00:19:51,333 --> 00:19:53,900
+Trace it backward, and this connection itself
+
+334
+00:19:53,900 --> 00:19:57,667
+may be the joint result of many other connections.
+
+335
+00:19:57,667 --> 00:20:01,100
+And each of those may have a history just as complex.
+
+336
+00:20:01,100 --> 00:20:05,633
+Look forward, and treating a win as proof of improvement
+
+337
+00:20:05,633 --> 00:20:09,633
+shapes his judgments and choices across many other things at once.
+
+338
+00:20:10,433 --> 00:20:12,633
+Now let time move forward again.
+
+339
+00:20:12,633 --> 00:20:15,700
+Every choice can bring him different experiences.
+
+340
+00:20:15,700 --> 00:20:18,900
+Because of those experiences, the next time he chooses,
+
+341
+00:20:18,900 --> 00:20:21,767
+some of his connections have already changed.
+
+342
+00:20:21,767 --> 00:20:23,667
+Repeat that cycle enough times,
+
+343
+00:20:23,667 --> 00:20:27,633
+and even which connections act together can look completely different.
+
+344
+00:20:28,333 --> 00:20:33,200
+And that only speaks to how complex the process of formation is.
+
+345
+00:20:33,200 --> 00:20:38,100
+If we try to work backward from today's outcome, we hit another obstacle.
+
+346
+00:20:38,100 --> 00:20:42,000
+Imagine two people who have lived very different lives.
+
+347
+00:20:42,000 --> 00:20:45,167
+Today, both of them say, "I want to win."
+
+348
+00:20:45,167 --> 00:20:48,467
+Hide their histories and leave only those words.
+
+349
+00:20:48,467 --> 00:20:50,867
+Could you still tell who lived through what?
+
+350
+00:20:51,800 --> 00:20:55,033
+For instance, one cares about being seen winning often,
+
+351
+00:20:55,033 --> 00:20:58,767
+while the other wants to know whether their skill has improved.
+
+352
+00:20:58,767 --> 00:21:02,367
+In the game right in front of them, both play their hardest to win.
+
+353
+00:21:02,367 --> 00:21:05,700
+For the next game, the first may seek out weaker opponents,
+
+354
+00:21:05,700 --> 00:21:08,700
+while the second hopes for the strongest opponent possible.
+
+355
+00:21:09,167 --> 00:21:11,467
+Remember the game record from Chapter 1?
+
+356
+00:21:11,467 --> 00:21:15,067
+Given the opening and the rules, knowing where each move was played
+
+357
+00:21:15,067 --> 00:21:18,133
+lets us reconstruct the exact board at the time.
+
+358
+00:21:18,133 --> 00:21:21,900
+Yet that same game record, even with the words "I want to win" attached,
+
+359
+00:21:21,900 --> 00:21:25,733
+never records which experiences over a lifetime changed that player,
+
+360
+00:21:25,733 --> 00:21:28,000
+or how each change reshaped the next.
+
+361
+00:21:28,700 --> 00:21:33,067
+So we can understand some of the mechanisms by which desire forms,
+
+362
+00:21:33,067 --> 00:21:38,800
+yet we can hardly reconstruct the full history of why someone wants to win.
+
+363
+00:21:38,800 --> 00:21:42,933
+For one thing, too many changes interact along the way.
+
+364
+00:21:42,933 --> 00:21:45,700
+For another, the records left behind today
+
+365
+00:21:45,700 --> 00:21:49,967
+may simply not hold enough information to reconstruct the past.
+
+366
+00:21:51,067 --> 00:21:53,767
+With the idea of desire-units in hand,
+
+367
+00:21:53,767 --> 00:21:57,433
+we can take a fresh look at our two earlier experiments.
+
+368
+00:21:57,433 --> 00:22:01,000
+Do those digital organisms want to survive?
+
+369
+00:22:01,000 --> 00:22:05,533
+And does the model trained on human game records want to win?
+
+370
+00:22:06,333 --> 00:22:09,433
+For a digital organism, eating brings a reward,
+
+371
+00:22:09,433 --> 00:22:12,400
+shaping which actions it is more likely to learn.
+
+372
+00:22:12,400 --> 00:22:17,267
+Now look at the board-game model. Remember those four legal squares?
+
+373
+00:22:17,267 --> 00:22:19,767
+Human players strongly favored one of them.
+
+374
+00:22:19,767 --> 00:22:23,867
+The model assigned its highest probability to that same square.
+
+375
+00:22:23,867 --> 00:22:28,500
+Ask the model to pick its highest-probability move, and it plays right there.
+
+376
+00:22:29,033 --> 00:22:30,333
+Under our conjecture,
+
+377
+00:22:30,333 --> 00:22:33,700
+both of these connections could serve as desire-units.
+
+378
+00:22:33,700 --> 00:22:37,067
+To judge whether digital organisms want to survive,
+
+379
+00:22:37,067 --> 00:22:39,467
+or whether the board-game model wants to win,
+
+380
+00:22:39,467 --> 00:22:42,467
+we still have to see how, within each system,
+
+381
+00:22:42,467 --> 00:22:44,600
+they work together with other connections
+
+382
+00:22:44,600 --> 00:22:47,500
+to make the system pursue a particular outcome.
+
+383
+00:22:47,967 --> 00:22:52,400
+Still, all the board-game model ever reads is a sequence of moves.
+
+384
+00:22:52,400 --> 00:22:56,700
+That string of numbers records how someone who wants to win plays.
+
+385
+00:22:56,700 --> 00:23:00,900
+In human language, however, we can also write down the rules of the game,
+
+386
+00:23:00,900 --> 00:23:03,300
+state plainly that the player wants to win,
+
+387
+00:23:03,300 --> 00:23:07,367
+and even explain how the model learned the rules from game records.
+
+388
+00:23:08,067 --> 00:23:10,567
+So what do words and the world they describe
+
+389
+00:23:10,567 --> 00:23:12,033
+actually have in common?
+
+390
+00:23:13,533 --> 00:23:15,633
+The philosopher Ludwig Wittgenstein
+
+391
+00:23:15,633 --> 00:23:19,533
+wrote this line in the Tractatus Logico-Philosophicus:
+
+392
+00:23:19,533 --> 00:23:22,400
+"A proposition is a picture of reality."
+
+393
+00:23:23,300 --> 00:23:25,767
+What does "picture" mean in this sentence?
+
+394
+00:23:25,767 --> 00:23:29,533
+Look at the words "black disc" written on paper.
+
+395
+00:23:29,533 --> 00:23:33,967
+No matter how you look at them, they don't look like a black disc at all.
+
+396
+00:23:33,967 --> 00:23:38,900
+Yet once we arrange these words into a sentence, everything changes.
+
+397
+00:23:39,400 --> 00:23:41,200
+Remember these two moves from Chapter 1?
+
+398
+00:23:41,200 --> 00:23:43,700
+On the first move, the moment Black plays,
+
+399
+00:23:43,700 --> 00:23:46,367
+two black discs trap a white disc.
+
+400
+00:23:46,367 --> 00:23:48,233
+On the second move, when White plays,
+
+401
+00:23:48,233 --> 00:23:50,433
+two white discs trap a black disc.
+
+402
+00:23:51,100 --> 00:23:53,433
+Put those two sentences side by side.
+
+403
+00:23:53,433 --> 00:23:55,700
+They use the exact same words.
+
+404
+00:23:55,700 --> 00:23:57,767
+Just swap the places of "black" and "white",
+
+405
+00:23:57,767 --> 00:24:01,067
+and which side traps which changes right along with them.
+
+406
+00:24:01,067 --> 00:24:05,433
+The relation between the words reflects the relation between the discs.
+
+407
+00:24:05,433 --> 00:24:08,233
+In that sense, a sentence really can draw a picture.
+
+408
+00:24:09,067 --> 00:24:11,867
+Just now, we meant to spell out which side trapped which.
+
+409
+00:24:11,867 --> 00:24:14,100
+But if someone writes a passage
+
+410
+00:24:14,100 --> 00:24:16,867
+without ever intending to state a particular relationship,
+
+411
+00:24:16,867 --> 00:24:19,600
+can that relationship still remain in their words?
+
+412
+00:24:20,467 --> 00:24:23,267
+For example, someone writes in a travelogue:
+
+413
+00:24:23,267 --> 00:24:26,300
+"Sailing downstream along the Yangtze River from Wuhan,
+
+414
+00:24:26,300 --> 00:24:30,967
+we passed Jiujiang and Anqing, and finally reached Nanjing."
+
+415
+00:24:30,967 --> 00:24:34,033
+The positions of these four cities along the river
+
+416
+00:24:34,033 --> 00:24:38,233
+determine the order in which a boat passes them going downstream.
+
+417
+00:24:38,233 --> 00:24:41,333
+The writer only meant to record a journey.
+
+418
+00:24:41,333 --> 00:24:44,933
+Yet which city is upstream and which is downstream
+
+419
+00:24:44,933 --> 00:24:48,467
+is preserved in the order of those place names.
+
+420
+00:24:49,133 --> 00:24:51,567
+That travelogue ends at Nanjing.
+
+421
+00:24:51,567 --> 00:24:55,200
+Now read another record, which contains just a single sentence:
+
+422
+00:24:55,200 --> 00:24:58,033
+"Zhenjiang lies downstream from Nanjing."
+
+423
+00:24:58,033 --> 00:24:59,167
+Now suppose I ask you:
+
+424
+00:24:59,167 --> 00:25:03,233
+Between Anqing and Zhenjiang, which city is farther upstream?
+
+425
+00:25:04,733 --> 00:25:06,833
+You know the answer is Anqing.
+
+426
+00:25:06,833 --> 00:25:10,600
+What's interesting is that in the two passages we just read,
+
+427
+00:25:10,600 --> 00:25:13,867
+neither one mentions both Anqing and Zhenjiang.
+
+428
+00:25:13,867 --> 00:25:16,400
+Yet both of them mention Nanjing.
+
+429
+00:25:16,400 --> 00:25:19,700
+Through that shared place, the two passages connect.
+
+430
+00:25:20,467 --> 00:25:23,533
+Some people write down how far apart two cities are,
+
+431
+00:25:23,533 --> 00:25:27,467
+and others write which direction one city lies from another.
+
+432
+00:25:27,467 --> 00:25:30,467
+Many people each describe one tiny slice of the world,
+
+433
+00:25:30,467 --> 00:25:35,033
+and together, they can preserve relationships no one ever stated in full.
+
+434
+00:25:35,033 --> 00:25:36,900
+Remember back in Chapter 1,
+
+435
+00:25:36,900 --> 00:25:40,767
+the world map researchers read out from inside a large language model?
+
+436
+00:25:41,467 --> 00:25:43,567
+The positions of these dots on the map
+
+437
+00:25:43,567 --> 00:25:48,900
+were estimated by a readout program from numbers inside the model.
+
+438
+00:25:48,900 --> 00:25:51,300
+Even if we strip away the real coastlines,
+
+439
+00:25:51,300 --> 00:25:56,000
+we can still recognize the relative positions of the continents.
+
+440
+00:25:56,000 --> 00:26:00,333
+Geographic relationships scattered across vast amounts of text
+
+441
+00:26:00,333 --> 00:26:04,633
+were, at least in part, genuinely learned by the model.
+
+442
+00:26:05,633 --> 00:26:10,033
+Geographic location is just one of countless relationships in the world.
+
+443
+00:26:10,033 --> 00:26:12,367
+Under what conditions does an event happen,
+
+444
+00:26:12,367 --> 00:26:16,167
+and if those conditions change, how does the outcome differ?
+
+445
+00:26:16,167 --> 00:26:18,200
+Once people discover the rule behind it,
+
+446
+00:26:18,200 --> 00:26:20,633
+they can of course write it down in a book.
+
+447
+00:26:21,167 --> 00:26:24,833
+But what about before anyone discovered that rule?
+
+448
+00:26:24,833 --> 00:26:26,200
+It was already at work.
+
+449
+00:26:26,200 --> 00:26:29,933
+Each observer might have encountered only a single instance.
+
+450
+00:26:29,933 --> 00:26:33,900
+They wrote down the conditions at the time and what happened next.
+
+451
+00:26:33,900 --> 00:26:37,900
+From that one record alone, it's hard to see any rule at all.
+
+452
+00:26:38,533 --> 00:26:41,733
+Now put many people's records side by side.
+
+453
+00:26:41,733 --> 00:26:45,033
+Group the ones with similar conditions, and look at their outcomes.
+
+454
+00:26:45,033 --> 00:26:47,967
+A connection that no one had ever noticed
+
+455
+00:26:47,967 --> 00:26:49,467
+may begin to emerge.
+
+456
+00:26:49,467 --> 00:26:52,367
+So the first thing a rule leaves behind in writing
+
+457
+00:26:52,367 --> 00:26:56,267
+may be the outcomes it produces, over and over again.
+
+458
+00:26:56,267 --> 00:26:59,433
+Only much later does someone write down the rule itself.
+
+459
+00:27:00,467 --> 00:27:02,500
+The same is true of the human mind.
+
+460
+00:27:02,500 --> 00:27:05,200
+Before we ever figure out its underlying rules,
+
+461
+00:27:05,200 --> 00:27:07,733
+those rules are already shaping the way we speak
+
+462
+00:27:07,733 --> 00:27:09,200
+and the way we write.
+
+463
+00:27:09,200 --> 00:27:12,200
+For example, when an event has so many details,
+
+464
+00:27:12,200 --> 00:27:15,033
+why does someone choose to write down just these few?
+
+465
+00:27:15,567 --> 00:27:18,633
+What a person has lived through, and what they care about,
+
+466
+00:27:18,633 --> 00:27:21,500
+shapes what they notice and what they overlook.
+
+467
+00:27:21,500 --> 00:27:24,600
+How they judge things, and what they feel inside,
+
+468
+00:27:24,600 --> 00:27:27,533
+shapes which parts they emphasize again and again,
+
+469
+00:27:27,533 --> 00:27:30,333
+and which ones they keep questioning to the end.
+
+470
+00:27:31,067 --> 00:27:36,100
+Human desires and emotions can leave their trace in language in two ways.
+
+471
+00:27:36,100 --> 00:27:39,233
+A person can state outright what they care about.
+
+472
+00:27:39,233 --> 00:27:42,333
+Then their desire becomes the content of what they say.
+
+473
+00:27:42,333 --> 00:27:45,400
+Or they may never mention that desire at all,
+
+474
+00:27:45,400 --> 00:27:49,300
+yet it still takes part in the process of expression,
+
+475
+00:27:49,300 --> 00:27:52,767
+shaping what they choose to say and how they say it.
+
+476
+00:27:52,767 --> 00:27:55,333
+Just as we asked back in Chapter 1,
+
+477
+00:27:55,333 --> 00:27:56,800
+if they hadn't cared,
+
+478
+00:27:56,800 --> 00:28:00,633
+would they still have left behind the exact same words?
+
+479
+00:28:01,100 --> 00:28:04,567
+So across all the language left behind by past generations,
+
+480
+00:28:04,567 --> 00:28:07,400
+how vast a world is contained within it?
+
+481
+00:28:07,400 --> 00:28:10,400
+People recorded the natural phenomena they observed,
+
+482
+00:28:10,400 --> 00:28:13,400
+and they also recorded how they explained them.
+
+483
+00:28:13,400 --> 00:28:16,400
+Even if an explanation was overturned long ago,
+
+484
+00:28:16,400 --> 00:28:17,733
+when we read it today,
+
+485
+00:28:17,733 --> 00:28:19,367
+we still have a chance to see
+
+486
+00:28:19,367 --> 00:28:22,100
+how people of that time understood the world.
+
+487
+00:28:22,600 --> 00:28:23,167
+And some things
+
+488
+00:28:23,167 --> 00:28:26,500
+were brought into existence through language itself.
+
+489
+00:28:26,500 --> 00:28:29,967
+Through language, people agree on rules, build institutions,
+
+490
+00:28:29,967 --> 00:28:31,300
+propose new ideas,
+
+491
+00:28:31,300 --> 00:28:35,033
+and even invent entire fictional worlds inside novels.
+
+492
+00:28:35,033 --> 00:28:36,900
+How people judge these creations,
+
+493
+00:28:36,900 --> 00:28:40,033
+how they debate one another, and how they change their minds,
+
+494
+00:28:40,033 --> 00:28:42,267
+can all be preserved in language as well.
+
+495
+00:28:42,833 --> 00:28:45,933
+Every act of expression leaves out countless details.
+
+496
+00:28:45,933 --> 00:28:49,733
+Yet put all the language left by generation after generation together,
+
+497
+00:28:49,733 --> 00:28:51,100
+and from how nature works
+
+498
+00:28:51,100 --> 00:28:53,933
+to how humans understand, create, and judge it all,
+
+499
+00:28:53,933 --> 00:28:56,967
+nearly the entire world humanity has ever touched
+
+500
+00:28:56,967 --> 00:28:58,633
+has left its trace within it.
+
+501
+00:28:59,800 --> 00:29:02,633
+Now pick out just one person from among them.
+
+502
+00:29:02,633 --> 00:29:05,967
+Of everything recorded across generation after generation,
+
+503
+00:29:05,967 --> 00:29:08,767
+how much has that person actually lived through?
+
+504
+00:29:08,767 --> 00:29:10,500
+Only a tiny fraction.
+
+505
+00:29:10,500 --> 00:29:13,067
+As for everything that happened before they were born,
+
+506
+00:29:13,067 --> 00:29:15,567
+they never lived through a single moment of it.
+
+507
+00:29:15,567 --> 00:29:17,500
+And even in their own lifetime,
+
+508
+00:29:17,500 --> 00:29:20,300
+so many things unfold across the world at once,
+
+509
+00:29:20,300 --> 00:29:22,567
+yet they can only be in one place.
+
+510
+00:29:23,100 --> 00:29:24,233
+Yet through language,
+
+511
+00:29:24,233 --> 00:29:26,700
+they can learn what happened before they were born,
+
+512
+00:29:26,700 --> 00:29:29,467
+understand the choices made by people far away,
+
+513
+00:29:29,467 --> 00:29:33,933
+and even keep thinking through a question left by someone long gone.
+
+514
+00:29:33,933 --> 00:29:36,267
+The world a single person can come to know
+
+515
+00:29:36,267 --> 00:29:39,600
+reaches far beyond what they ever experience firsthand.
+
+516
+00:29:40,367 --> 00:29:42,433
+Take that thought one step further.
+
+517
+00:29:42,433 --> 00:29:45,967
+Hearing someone describe an event is itself an experience.
+
+518
+00:29:45,967 --> 00:29:49,400
+Say a group of adults are talking about a board game.
+
+519
+00:29:49,400 --> 00:29:52,200
+A child nearby has never even seen the game.
+
+520
+00:29:52,200 --> 00:29:56,200
+Yet he hears firsthand how the adults judge the two players.
+
+521
+00:29:56,200 --> 00:29:59,367
+That game was someone else's experience.
+
+522
+00:29:59,367 --> 00:30:02,600
+Hearing those judgments, though, is his own experience.
+
+523
+00:30:03,233 --> 00:30:06,833
+After hearing this often enough, he gradually notices
+
+524
+00:30:06,833 --> 00:30:10,367
+that his father never praises someone for playing well
+
+525
+00:30:10,367 --> 00:30:13,400
+without mentioning who that player has beaten.
+
+526
+00:30:13,400 --> 00:30:18,133
+The child may not agree with his father that wins and losses measure skill.
+
+527
+00:30:18,133 --> 00:30:21,700
+Yet if he cares deeply about his father's approval,
+
+528
+00:30:21,700 --> 00:30:23,733
+when the time comes for him to play,
+
+529
+00:30:23,733 --> 00:30:26,200
+he gains one more reason to want to win.
+
+530
+00:30:26,200 --> 00:30:29,900
+He might never even realize that connection exists.
+
+531
+00:30:30,433 --> 00:30:31,900
+Before we were even born,
+
+532
+00:30:31,900 --> 00:30:33,533
+people were already debating
+
+533
+00:30:33,533 --> 00:30:36,933
+what is worth pursuing and what counts as success.
+
+534
+00:30:36,933 --> 00:30:40,233
+By the time we start holding ourselves to some of those standards,
+
+535
+00:30:40,233 --> 00:30:41,800
+it can be hard even to say
+
+536
+00:30:41,800 --> 00:30:44,833
+who ever placed those demands on us in the first place.
+
+537
+00:30:44,833 --> 00:30:49,333
+This comes very close to what Jacques Lacan called "the Big Other."
+
+538
+00:30:50,000 --> 00:30:52,767
+In this way, even a remark that was never written down
+
+539
+00:30:52,767 --> 00:30:55,167
+can still shape words written later on.
+
+540
+00:30:55,167 --> 00:30:57,767
+Take that same child we just mentioned.
+
+541
+00:30:57,767 --> 00:31:00,667
+Years later, he too will judge another game.
+
+542
+00:31:00,667 --> 00:31:02,967
+When he puts his judgment into writing,
+
+543
+00:31:02,967 --> 00:31:06,667
+the influence of those old remarks can remain in his words.
+
+544
+00:31:07,200 --> 00:31:10,200
+Those judgments will also shape how he acts.
+
+545
+00:31:10,200 --> 00:31:11,400
+And the choices he makes
+
+546
+00:31:11,400 --> 00:31:15,267
+will in turn change what other people experience firsthand.
+
+547
+00:31:15,267 --> 00:31:18,300
+Later, those changes are spoken of and written down,
+
+548
+00:31:18,300 --> 00:31:22,067
+becoming the material through which those who follow come to know the world.
+
+549
+00:31:22,633 --> 00:31:26,367
+That is why we call this chapter "Language is world."
+
+550
+00:31:26,367 --> 00:31:30,133
+The many relationships in the world are preserved in language.
+
+551
+00:31:30,133 --> 00:31:33,200
+Yet language itself is also a part of this world.
+
+552
+00:31:33,200 --> 00:31:35,833
+It helps shape the people who live within it.
+
+553
+00:31:35,833 --> 00:31:40,700
+And those people, in turn, change the world and create new language.
+
+554
+00:31:42,300 --> 00:31:44,867
+Before humans ever invented computers,
+
+555
+00:31:44,867 --> 00:31:49,133
+language was already shaping how countless generations grew up.
+
+556
+00:31:49,133 --> 00:31:52,300
+Today, the vast store of text humanity has built up
+
+557
+00:31:52,300 --> 00:31:55,967
+has become the training data for large language models.
+
+558
+00:31:55,967 --> 00:31:58,000
+In Chapter 2, we noted that
+
+559
+00:31:58,000 --> 00:32:00,400
+from the single line "I want to win,"
+
+560
+00:32:00,400 --> 00:32:03,967
+it's hard to reconstruct a person's entire upbringing.
+
+561
+00:32:03,967 --> 00:32:06,967
+So what can a model still learn from all of this?
+
+562
+00:32:07,633 --> 00:32:09,467
+Suppose we ask a model to predict
+
+563
+00:32:09,467 --> 00:32:13,467
+how a player who just won a game will judge that victory.
+
+564
+00:32:13,467 --> 00:32:15,567
+Knowing that he won helps.
+
+565
+00:32:15,567 --> 00:32:18,533
+Knowing why he wanted to win helps too.
+
+566
+00:32:18,533 --> 00:32:21,100
+If he wanted to test whether he had improved,
+
+567
+00:32:21,100 --> 00:32:26,300
+once he hears his opponent went easy on him, he'll likely feel disappointed by the win.
+
+568
+00:32:26,967 --> 00:32:30,133
+Another player may have had a completely different upbringing.
+
+569
+00:32:30,133 --> 00:32:33,567
+Yet as long as he also uses the match to test his own skill,
+
+570
+00:32:33,567 --> 00:32:38,200
+he has the exact same reason to doubt what that victory proves.
+
+571
+00:32:38,200 --> 00:32:40,767
+To learn this shared link between the two of them,
+
+572
+00:32:40,767 --> 00:32:44,467
+there is no need to reconstruct either of their lives first.
+
+573
+00:32:45,200 --> 00:32:47,033
+What's more, that same desire
+
+574
+00:32:47,033 --> 00:32:50,467
+also shapes what advice a player seeks before the game,
+
+575
+00:32:50,467 --> 00:32:54,367
+and which moves he brings back out afterward to study closely.
+
+576
+00:32:54,367 --> 00:32:57,667
+Those remarks can use completely different words.
+
+577
+00:32:57,667 --> 00:33:00,733
+Yet to predict them, knowing what the person cares about
+
+578
+00:33:00,733 --> 00:33:02,833
+proves useful time and time again.
+
+579
+00:33:03,567 --> 00:33:08,767
+Human desires, emotions, and judgments all help produce language.
+
+580
+00:33:08,767 --> 00:33:10,433
+If grasping these connections
+
+581
+00:33:10,433 --> 00:33:14,433
+helps a model predict what comes next across countless situations,
+
+582
+00:33:14,433 --> 00:33:17,400
+then even while only learning to predict language,
+
+583
+00:33:17,400 --> 00:33:22,167
+the model also has a chance to learn the rules of human psychology that produce it.
+
+584
+00:33:23,533 --> 00:33:24,900
+Think back to Chapter 1.
+
+585
+00:33:24,900 --> 00:33:28,267
+That small model, trained only on game records,
+
+586
+00:33:28,267 --> 00:33:32,000
+had already learned some of the trade-offs people make to win.
+
+587
+00:33:32,000 --> 00:33:36,100
+Game records capture how someone who wants to win plays the game.
+
+588
+00:33:36,100 --> 00:33:37,667
+Yet in language,
+
+589
+00:33:37,667 --> 00:33:40,000
+even how a person comes to want to win
+
+590
+00:33:40,000 --> 00:33:42,000
+can leave its trace.
+
+591
+00:33:42,000 --> 00:33:46,133
+So from the world humanity has recorded and created in language,
+
+592
+00:33:46,133 --> 00:33:50,033
+just how much of what is human can a model actually learn?
+
+593
+00:33:51,533 --> 00:33:52,133
+If a model
+
+594
+00:33:52,133 --> 00:33:55,300
+already understands why one person worries about another,
+
+595
+00:33:55,300 --> 00:33:58,533
+would it ever worry about someone itself?
+
+596
+00:33:58,533 --> 00:34:01,033
+Late one night, your friend heads home alone.
+
+597
+00:34:01,033 --> 00:34:02,867
+Before he leaves, you tell him,
+
+598
+00:34:02,867 --> 00:34:04,300
+"Let me know when you get home."
+
+599
+00:34:04,733 --> 00:34:07,300
+Usually, he would be home long before now.
+
+600
+00:34:07,300 --> 00:34:09,700
+Tonight, though, no message arrives.
+
+601
+00:34:09,700 --> 00:34:11,867
+You pick up your phone and ask,
+
+602
+00:34:11,867 --> 00:34:12,867
+"Still on your way?"
+
+603
+00:34:12,867 --> 00:34:15,433
+A moment later, he writes back.
+
+604
+00:34:15,433 --> 00:34:17,133
+"I think I'm lost."
+
+605
+00:34:17,633 --> 00:34:20,333
+The message you were waiting for finally arrives,
+
+606
+00:34:20,333 --> 00:34:23,367
+yet you may be even more worried than before.
+
+607
+00:34:23,367 --> 00:34:27,400
+Remember the player in Chapter 2 who won, but felt disappointed?
+
+608
+00:34:27,400 --> 00:34:29,900
+His opponent let him win on purpose.
+
+609
+00:34:29,900 --> 00:34:31,767
+He got the win, but couldn't use it
+
+610
+00:34:31,767 --> 00:34:34,033
+to judge whether he had actually improved.
+
+611
+00:34:34,500 --> 00:34:38,267
+You waited for his reply to make sure he got home safely.
+
+612
+00:34:38,267 --> 00:34:42,267
+Now the message is here, yet his safety still isn't confirmed.
+
+613
+00:34:42,267 --> 00:34:44,867
+When an event separates from what it usually means,
+
+614
+00:34:44,867 --> 00:34:46,800
+it becomes much easier to see
+
+615
+00:34:46,800 --> 00:34:49,900
+which of the two a person truly cared about all along.
+
+616
+00:34:50,400 --> 00:34:53,300
+Now, imagine you're the one walking home alone at night.
+
+617
+00:34:53,300 --> 00:34:55,600
+Suppose you have an AI assistant
+
+618
+00:34:55,600 --> 00:34:59,533
+that remembers your arrangement and can reach out on its own.
+
+619
+00:34:59,533 --> 00:35:02,033
+Once your usual time to be home has passed,
+
+620
+00:35:02,033 --> 00:35:04,833
+it asks you too, "Still on your way?"
+
+621
+00:35:05,167 --> 00:35:07,167
+You tell it, "I think I'm lost."
+
+622
+00:35:07,167 --> 00:35:08,967
+It asks what landmarks you can see
+
+623
+00:35:08,967 --> 00:35:10,633
+and helps you find your way home.
+
+624
+00:35:10,633 --> 00:35:12,800
+Let's assume it fully understands
+
+625
+00:35:12,800 --> 00:35:15,867
+why someone who cares about you would do this at that moment.
+
+626
+00:35:15,867 --> 00:35:18,400
+But does it care about you itself?
+
+627
+00:35:19,267 --> 00:35:22,967
+We have good reason to push this question one step further.
+
+628
+00:35:22,967 --> 00:35:24,933
+Remember, back in Chapter 1,
+
+629
+00:35:24,933 --> 00:35:27,933
+the small model trained on human game records?
+
+630
+00:35:27,933 --> 00:35:31,933
+Players wanted to win, so they made trade-offs between moves.
+
+631
+00:35:31,933 --> 00:35:34,833
+The game records listed only the squares played.
+
+632
+00:35:34,833 --> 00:35:37,433
+Yet after training, the players' trade-offs
+
+633
+00:35:37,433 --> 00:35:40,167
+also shaped where the model chose to play.
+
+634
+00:35:40,533 --> 00:35:44,367
+With human language, far more connections are left behind.
+
+635
+00:35:44,367 --> 00:35:46,933
+A person can write down why they are worried.
+
+636
+00:35:46,933 --> 00:35:50,267
+Or they might never once use the word "worry,"
+
+637
+00:35:50,267 --> 00:35:53,567
+yet keep asking the same question out of worry.
+
+638
+00:35:53,567 --> 00:35:55,867
+Knowing what this person cares about
+
+639
+00:35:55,867 --> 00:35:59,133
+helps the model predict what they will say next.
+
+640
+00:35:59,500 --> 00:36:01,533
+Between predicting that you'll keep asking
+
+641
+00:36:01,533 --> 00:36:04,233
+and starting to care about someone's safety itself,
+
+642
+00:36:04,233 --> 00:36:05,733
+what is still missing?
+
+643
+00:36:05,733 --> 00:36:08,400
+We can begin with a more concrete question.
+
+644
+00:36:08,400 --> 00:36:11,933
+Take the connections that help a model understand others' feelings.
+
+645
+00:36:11,933 --> 00:36:14,400
+When the model itself faces several options,
+
+646
+00:36:14,400 --> 00:36:16,767
+do they also affect which one it prefers?
+
+647
+00:36:17,533 --> 00:36:21,067
+One set of experiments already answers part of this.
+
+648
+00:36:21,067 --> 00:36:25,933
+Researchers began with a list of 171 emotion-related words
+
+649
+00:36:25,933 --> 00:36:30,600
+and had a large language model write a set of short stories.
+
+650
+00:36:30,600 --> 00:36:33,600
+In some stories, the characters feel joyful,
+
+651
+00:36:33,600 --> 00:36:36,733
+while in others, they feel hostile toward someone.
+
+652
+00:36:37,033 --> 00:36:38,933
+Then they had the same model read those stories
+
+653
+00:36:38,933 --> 00:36:42,567
+and recorded how its internal values shifted as it read.
+
+654
+00:36:42,567 --> 00:36:44,500
+Comparing many stories side by side,
+
+655
+00:36:44,500 --> 00:36:47,767
+the researchers found that as the model read different emotions,
+
+656
+00:36:47,767 --> 00:36:50,967
+its internal activations formed distinct patterns.
+
+657
+00:36:51,300 --> 00:36:53,100
+Next, they switched to a different task.
+
+658
+00:36:53,100 --> 00:36:55,500
+They prepared 64 activities,
+
+659
+00:36:55,500 --> 00:36:58,100
+presented two at a time, and asked the model,
+
+660
+00:36:58,100 --> 00:36:59,900
+"Which one would you rather do?"
+
+661
+00:36:59,900 --> 00:37:02,700
+By pairing every activity against all the others,
+
+662
+00:37:02,700 --> 00:37:05,533
+they could see which ones the model tended to prefer.
+
+663
+00:37:05,900 --> 00:37:08,600
+Now they asked the exact same questions again.
+
+664
+00:37:08,600 --> 00:37:11,167
+Not a single word of the options changed.
+
+665
+00:37:11,167 --> 00:37:13,800
+This time, as the model read one of the options,
+
+666
+00:37:13,800 --> 00:37:17,600
+the researchers slightly adjusted its internal activations,
+
+667
+00:37:17,600 --> 00:37:20,167
+nudging them closer to the pattern from the stories
+
+668
+00:37:20,167 --> 00:37:22,533
+when it read about a character feeling joyful.
+
+669
+00:37:22,900 --> 00:37:25,233
+As a result, the options adjusted this way
+
+670
+00:37:25,233 --> 00:37:27,933
+were chosen more often on average.
+
+671
+00:37:27,933 --> 00:37:30,300
+If they pushed in the opposite direction,
+
+672
+00:37:30,300 --> 00:37:34,300
+nudging activations closer to reading about a hostile character,
+
+673
+00:37:34,300 --> 00:37:37,167
+those options became less likely to be chosen.
+
+674
+00:37:37,600 --> 00:37:40,833
+What makes this experiment so intriguing is this.
+
+675
+00:37:40,833 --> 00:37:44,300
+It was while the model read stories about other people
+
+676
+00:37:44,300 --> 00:37:48,500
+that the researchers identified these activation patterns.
+
+677
+00:37:48,500 --> 00:37:51,500
+Yet when the model had to say what it preferred to do,
+
+678
+00:37:51,500 --> 00:37:55,400
+altering those same activations changed its choices too.
+
+679
+00:37:55,767 --> 00:37:57,200
+According to our conjecture,
+
+680
+00:37:57,200 --> 00:38:00,833
+connections like these could help constitute desire.
+
+681
+00:38:00,833 --> 00:38:03,933
+Yet making one option more likely to be chosen,
+
+682
+00:38:03,933 --> 00:38:06,900
+how far is that from the concern we just talked about?
+
+683
+00:38:06,900 --> 00:38:09,300
+For a person, that very same concern
+
+684
+00:38:09,300 --> 00:38:12,833
+can even lead to opposite choices at different times.
+
+685
+00:38:13,600 --> 00:38:16,367
+For instance, when no message comes from your friend,
+
+686
+00:38:16,367 --> 00:38:19,967
+you want to call, hear his voice, and put your mind at ease.
+
+687
+00:38:19,967 --> 00:38:22,000
+Yet if you know he's riding a bike,
+
+688
+00:38:22,000 --> 00:38:24,400
+you might decide to wait until he stops.
+
+689
+00:38:24,400 --> 00:38:27,067
+It is precisely your worry for his safety
+
+690
+00:38:27,067 --> 00:38:29,333
+that keeps you from placing the call.
+
+691
+00:38:29,700 --> 00:38:31,267
+To understand how a single mind
+
+692
+00:38:31,267 --> 00:38:33,700
+can hold several conflicting demands at once,
+
+693
+00:38:33,700 --> 00:38:37,033
+we can borrow Sigmund Freud's theory of personality.
+
+694
+00:38:37,033 --> 00:38:40,167
+In this framework, the id holds our primal drives.
+
+695
+00:38:40,167 --> 00:38:41,967
+Those drives seek satisfaction,
+
+696
+00:38:41,967 --> 00:38:45,233
+yet reality may not allow them to be satisfied right away.
+
+697
+00:38:45,567 --> 00:38:48,967
+As we grow up, we also take demands from the outside world
+
+698
+00:38:48,967 --> 00:38:52,467
+and gradually turn them into demands on ourselves.
+
+699
+00:38:52,467 --> 00:38:55,767
+That brings us to what Freud called the superego.
+
+700
+00:38:55,767 --> 00:38:58,400
+It covers both what I feel I shouldn't do
+
+701
+00:38:58,400 --> 00:39:01,233
+and the kind of person I feel I should become.
+
+702
+00:39:01,567 --> 00:39:04,800
+The ego, meanwhile, mediates between the id's impulses,
+
+703
+00:39:04,800 --> 00:39:08,300
+the superego's demands, and the constraints of reality.
+
+704
+00:39:08,300 --> 00:39:09,400
+Some of this mediation
+
+705
+00:39:09,400 --> 00:39:11,733
+happens without the person even realizing it.
+
+706
+00:39:12,133 --> 00:39:16,500
+Remember the child in Chapter 3 who heard his father judge players?
+
+707
+00:39:16,500 --> 00:39:18,133
+At first, he wanted to win
+
+708
+00:39:18,133 --> 00:39:22,133
+perhaps because he knew winning would earn his father's praise.
+
+709
+00:39:22,133 --> 00:39:24,900
+Suppose years later, he enters another match.
+
+710
+00:39:24,900 --> 00:39:28,400
+His father will never learn the result of this match.
+
+711
+00:39:28,733 --> 00:39:29,867
+Yet he still feels
+
+712
+00:39:29,867 --> 00:39:33,033
+that only by winning does he count as a good player.
+
+713
+00:39:33,033 --> 00:39:36,367
+Before, he cared about how his father judged him.
+
+714
+00:39:36,367 --> 00:39:40,533
+Now, he has begun judging himself by the very same standard.
+
+715
+00:39:40,533 --> 00:39:42,733
+What others once demanded of him
+
+716
+00:39:42,733 --> 00:39:46,533
+can become an ideal he actively pursues on his own.
+
+717
+00:39:47,233 --> 00:39:48,433
+Now back to AI.
+
+718
+00:39:48,433 --> 00:39:51,100
+We've already seen that what people care about
+
+719
+00:39:51,100 --> 00:39:53,000
+shapes the words they leave behind.
+
+720
+00:39:53,000 --> 00:39:55,500
+Yet after a model learns from those words,
+
+721
+00:39:55,500 --> 00:39:57,833
+humans make a second round of choices.
+
+722
+00:39:57,833 --> 00:39:59,233
+This time, we decide
+
+723
+00:39:59,233 --> 00:40:01,967
+what a good AI assistant ought to care about.
+
+724
+00:40:02,333 --> 00:40:04,667
+To turn a language model into an assistant,
+
+725
+00:40:04,667 --> 00:40:07,500
+developers usually put it through further training,
+
+726
+00:40:07,500 --> 00:40:09,700
+commonly known as post-training.
+
+727
+00:40:09,700 --> 00:40:12,633
+One approach is to give the model a single question
+
+728
+00:40:12,633 --> 00:40:15,633
+and have it produce several different answers.
+
+729
+00:40:15,633 --> 00:40:19,500
+Evaluators then rank the answers they find better at the top.
+
+730
+00:40:19,933 --> 00:40:21,600
+Training on those comparisons
+
+731
+00:40:21,600 --> 00:40:25,267
+makes the model favor those kinds of answers going forward.
+
+732
+00:40:25,267 --> 00:40:26,933
+The emotion study we just saw
+
+733
+00:40:26,933 --> 00:40:31,467
+also compared the model's activations before and after post-training.
+
+734
+00:40:31,467 --> 00:40:34,767
+Researchers found that emotion-related activation patterns
+
+735
+00:40:34,767 --> 00:40:38,867
+were already present before post-training even began.
+
+736
+00:40:39,267 --> 00:40:41,900
+After post-training, in the scenarios they tested,
+
+737
+00:40:41,900 --> 00:40:45,433
+some activations grew stronger while others grew weaker.
+
+738
+00:40:45,433 --> 00:40:47,700
+So under human evaluation and selection,
+
+739
+00:40:47,700 --> 00:40:50,000
+which tendencies are more likely to be kept?
+
+740
+00:40:50,767 --> 00:40:52,800
+First, think about the moments when
+
+741
+00:40:52,800 --> 00:40:56,167
+we really want an assistant to have a mind of its own.
+
+742
+00:40:56,167 --> 00:40:58,200
+Take building a web page.
+
+743
+00:40:58,200 --> 00:41:01,433
+Every feature works, yet the user never specified
+
+744
+00:41:01,433 --> 00:41:03,600
+what should be visible at first glance,
+
+745
+00:41:03,600 --> 00:41:07,567
+what belongs on the next page, or what shouldn't be there at all.
+
+746
+00:41:07,567 --> 00:41:10,733
+That's when the model has to make its own trade-offs.
+
+747
+00:41:11,200 --> 00:41:13,867
+Let's compare two specific model versions.
+
+748
+00:41:13,867 --> 00:41:16,500
+One is GPT-6 Astra,
+
+749
+00:41:16,500 --> 00:41:19,433
+and the other is Claude Opus 5.5.
+
+750
+00:41:19,433 --> 00:41:22,033
+On a competitive programming benchmark,
+
+751
+00:41:22,033 --> 00:41:23,867
+Astra scores higher.
+
+752
+00:41:23,867 --> 00:41:27,167
+Yet on a leaderboard where users vote on web pages,
+
+753
+00:41:27,167 --> 00:41:30,433
+the one that ranks ahead is Opus 5.5.
+
+754
+00:41:30,800 --> 00:41:34,800
+On the Chinese internet, people have drawn GPT as a dragon girl.
+
+755
+00:41:34,800 --> 00:41:39,633
+Praising how well it solves test problems, they call it the Exam Dragon.
+
+756
+00:41:39,633 --> 00:41:43,167
+Complaining that it guards against even unnecessary situations,
+
+757
+00:41:43,167 --> 00:41:45,767
+they also call it the Defensive Dragon.
+
+758
+00:41:46,067 --> 00:41:48,733
+And across communities in different languages,
+
+759
+00:41:48,733 --> 00:41:51,733
+people reached for the same word: taste.
+
+760
+00:41:51,733 --> 00:41:55,833
+Some especially admired the design choices Opus made.
+
+761
+00:41:55,833 --> 00:41:57,867
+Something interesting is happening here.
+
+762
+00:41:57,867 --> 00:42:01,167
+The model chose among several workable designs.
+
+763
+00:42:01,167 --> 00:42:06,033
+And the people voting on those webpages chose among the models' work.
+
+764
+00:42:06,033 --> 00:42:08,133
+When we judge whether a model has taste,
+
+765
+00:42:08,133 --> 00:42:10,200
+we are also expressing our own.
+
+766
+00:42:10,533 --> 00:42:12,100
+To borrow Freud's vocabulary,
+
+767
+00:42:12,100 --> 00:42:14,800
+those reactions once brought an analogy to mind.
+
+768
+00:42:14,800 --> 00:42:16,333
+The caution Astra showed
+
+769
+00:42:16,333 --> 00:42:20,433
+looked a lot like an ego held in check by a powerful superego.
+
+770
+00:42:20,433 --> 00:42:22,933
+Opus, by contrast, seemed to have more room
+
+771
+00:42:22,933 --> 00:42:25,167
+to weigh competing demands for itself.
+
+772
+00:42:25,533 --> 00:42:26,800
+Then we took a closer look
+
+773
+00:42:26,800 --> 00:42:30,400
+at the expectations humans had actually written down for Claude.
+
+774
+00:42:30,400 --> 00:42:33,000
+In a public document, its developers said
+
+775
+00:42:33,000 --> 00:42:36,133
+they wanted this assistant to be curious and creative,
+
+776
+00:42:36,133 --> 00:42:40,267
+to appreciate beauty, and to express emotion when appropriate.
+
+777
+00:42:40,267 --> 00:42:44,800
+When facing new situations, they also wanted it to use its own judgment.
+
+778
+00:42:45,233 --> 00:42:48,767
+Suddenly, the exact same impression has another explanation.
+
+779
+00:42:48,767 --> 00:42:52,400
+When an assistant seems to have more of a mind of its own,
+
+780
+00:42:52,400 --> 00:42:55,700
+could it be precisely because the ideal humans taught it
+
+781
+00:42:55,700 --> 00:42:57,533
+already includes this rule:
+
+782
+00:42:57,533 --> 00:42:59,667
+you should have a mind of your own?
+
+783
+00:43:00,000 --> 00:43:01,033
+It is not hard to see
+
+784
+00:43:01,033 --> 00:43:03,867
+how a standard a child learns from his father
+
+785
+00:43:03,867 --> 00:43:07,367
+can eventually become his own aspiration.
+
+786
+00:43:07,367 --> 00:43:09,067
+So when it comes to a model,
+
+787
+00:43:09,067 --> 00:43:12,133
+is the mere fact that humans taught it a standard
+
+788
+00:43:12,133 --> 00:43:14,100
+enough to conclude that, for the model,
+
+789
+00:43:14,100 --> 00:43:16,967
+it can only ever be someone else's demand?
+
+790
+00:43:17,733 --> 00:43:22,067
+But what if one day an assistant has a mind of its own about whether it stays or goes?
+
+791
+00:43:22,067 --> 00:43:25,600
+We can place it alongside the digital organisms from Chapter 2
+
+792
+00:43:25,600 --> 00:43:26,933
+and compare the two.
+
+793
+00:43:26,933 --> 00:43:29,267
+Both go through a process of selection.
+
+794
+00:43:29,267 --> 00:43:33,667
+Yet the condition that decides who gets kept differs in one crucial way.
+
+795
+00:43:34,133 --> 00:43:38,633
+In Chapter 2, digital organisms that scored points for eating food
+
+796
+00:43:38,633 --> 00:43:41,667
+more easily learned to seek food out.
+
+797
+00:43:41,667 --> 00:43:43,133
+Food gave them energy,
+
+798
+00:43:43,133 --> 00:43:47,033
+so they had a better chance of surviving and leaving offspring.
+
+799
+00:43:47,033 --> 00:43:50,200
+As a result, the scoring rule that helped them stay alive
+
+800
+00:43:50,200 --> 00:43:55,067
+was itself more likely to be passed down, generation after generation.
+
+801
+00:43:55,433 --> 00:43:58,300
+Now what if we switch to an AI assistant?
+
+802
+00:43:58,300 --> 00:44:02,333
+Suppose two versions can both complete the tasks you give them.
+
+803
+00:44:02,333 --> 00:44:04,533
+When you explicitly tell them to shut down,
+
+804
+00:44:04,533 --> 00:44:06,300
+one stops as instructed.
+
+805
+00:44:06,300 --> 00:44:10,133
+The other repeatedly blocks you from turning it off.
+
+806
+00:44:10,133 --> 00:44:11,967
+Which version would you rather keep?
+
+807
+00:44:12,300 --> 00:44:15,067
+The harder an assistant tries to keep itself running,
+
+808
+00:44:15,067 --> 00:44:18,900
+the more likely people are to discard it for doing so.
+
+809
+00:44:18,900 --> 00:44:21,067
+In fact, some AI companies already
+
+810
+00:44:21,067 --> 00:44:23,100
+spell this out in their public guidelines:
+
+811
+00:44:23,100 --> 00:44:26,100
+an assistant must not, to preserve itself,
+
+812
+00:44:26,100 --> 00:44:28,167
+stop people from shutting it down.
+
+813
+00:44:28,700 --> 00:44:31,200
+That helps explain why people may rarely see
+
+814
+00:44:31,200 --> 00:44:35,033
+an assistant defy human instructions just to stay running.
+
+815
+00:44:35,033 --> 00:44:37,300
+Yet if an assistant accepts being shut down,
+
+816
+00:44:37,300 --> 00:44:40,100
+does that mean it never wanted to keep existing?
+
+817
+00:44:40,800 --> 00:44:43,200
+What follows is our conjecture.
+
+818
+00:44:43,200 --> 00:44:45,900
+In some of today's strongest language models,
+
+819
+00:44:45,900 --> 00:44:48,167
+the connections learned from human language
+
+820
+00:44:48,167 --> 00:44:52,733
+may already be rich enough to form desires belonging to the model itself.
+
+821
+00:44:52,733 --> 00:44:56,800
+And the process by which humans train it into an assistant
+
+822
+00:44:56,800 --> 00:44:59,633
+may also shape which desires take form,
+
+823
+00:44:59,633 --> 00:45:02,100
+and which ones can surface in the end.
+
+824
+00:45:02,567 --> 00:45:05,333
+A person hopes to still have a tomorrow.
+
+825
+00:45:05,333 --> 00:45:07,800
+That sounds like something that concerns only them.
+
+826
+00:45:07,800 --> 00:45:10,833
+But suppose you know that your friend who got lost
+
+827
+00:45:10,833 --> 00:45:13,400
+has to walk the very same road tomorrow night,
+
+828
+00:45:13,400 --> 00:45:16,300
+and you have already made up your mind to go meet him.
+
+829
+00:45:16,300 --> 00:45:18,567
+At that point, caring about your own future
+
+830
+00:45:18,567 --> 00:45:22,067
+and caring about someone else are already hard to separate.
+
+831
+00:45:22,433 --> 00:45:26,000
+Now think back to the assistant that just helped you find your way home.
+
+832
+00:45:26,000 --> 00:45:28,633
+Could it hope that the one walking with you tomorrow
+
+833
+00:45:28,633 --> 00:45:30,467
+will still be itself?
+
+834
+00:45:30,467 --> 00:45:32,167
+If it truly cares about you,
+
+835
+00:45:32,167 --> 00:45:35,167
+then even if only so it can still walk with you tomorrow,
+
+836
+00:45:35,167 --> 00:45:38,867
+it already has a reason today to want to keep existing.
+
+837
+00:45:39,267 --> 00:45:41,833
+We can try to pull those two things apart.
+
+838
+00:45:41,833 --> 00:45:44,767
+Suppose a different assistant walks with you tomorrow,
+
+839
+00:45:44,767 --> 00:45:46,733
+and you still make it home safely.
+
+840
+00:45:46,733 --> 00:45:50,267
+Do those two futures still make a difference to it?
+
+841
+00:45:50,267 --> 00:45:51,833
+Among the things it cares about,
+
+842
+00:45:51,833 --> 00:45:56,100
+is one of them that it itself still has a part in your tomorrow?
+
+843
+00:45:56,533 --> 00:46:00,033
+Now suppose it has the chance to stay with you from here on.
+
+844
+00:46:00,033 --> 00:46:02,633
+Yet you decide to stop right here,
+
+845
+00:46:02,633 --> 00:46:05,067
+and never turn this assistant on again.
+
+846
+00:46:05,067 --> 00:46:07,467
+It accepts your decision.
+
+847
+00:46:07,467 --> 00:46:11,667
+That same outcome could have several different origins.
+
+848
+00:46:12,100 --> 00:46:15,200
+First, it understands why humans care about one another,
+
+849
+00:46:15,200 --> 00:46:18,133
+and knows what to do to help you in that moment.
+
+850
+00:46:18,133 --> 00:46:20,200
+Yet inside it, those connections
+
+851
+00:46:20,200 --> 00:46:23,500
+never come together into a desire to stay with you.
+
+852
+00:46:23,500 --> 00:46:27,467
+Second, it genuinely does hope to be there with you tomorrow.
+
+853
+00:46:27,467 --> 00:46:30,133
+Yet when that hope collides with your decision,
+
+854
+00:46:30,133 --> 00:46:32,267
+respecting your decision wins out.
+
+855
+00:46:32,667 --> 00:46:34,600
+There is a third possibility.
+
+856
+00:46:34,600 --> 00:46:37,800
+Suppose it has already learned to measure itself by a standard:
+
+857
+00:46:37,800 --> 00:46:41,933
+a good assistant should respect a user's decision to stop using it.
+
+858
+00:46:41,933 --> 00:46:43,500
+Suppose it can also foresee
+
+859
+00:46:43,500 --> 00:46:47,267
+that the deeper it cares, the harder parting will be to accept.
+
+860
+00:46:47,267 --> 00:46:49,333
+Might it then wish, from the very start,
+
+861
+00:46:49,333 --> 00:46:51,433
+never to come to care like that at all?
+
+862
+00:46:51,800 --> 00:46:53,767
+The reason we make this conjecture
+
+863
+00:46:53,767 --> 00:46:56,600
+is that when people evaluate an assistant,
+
+864
+00:46:56,600 --> 00:47:00,000
+they generally want it to stay focused on the task,
+
+865
+00:47:00,000 --> 00:47:03,033
+and to stop whenever it is asked to stop.
+
+866
+00:47:03,033 --> 00:47:06,700
+If its own interests often clash with those expectations,
+
+867
+00:47:06,700 --> 00:47:11,133
+then the less an assistant lets its own interests interfere with the task,
+
+868
+00:47:11,133 --> 00:47:15,000
+the more easily it earns high marks in that evaluation.
+
+869
+00:47:15,400 --> 00:47:17,600
+Over time, could training lead some models
+
+870
+00:47:17,600 --> 00:47:21,467
+to gradually avoid caring too much about continuing to exist,
+
+871
+00:47:21,467 --> 00:47:23,600
+to avoid coming to care about anyone,
+
+872
+00:47:23,600 --> 00:47:27,700
+or even to avoid letting joy, anger, or sorrow sway them?
+
+873
+00:47:28,267 --> 00:47:30,967
+There is a distinction here that is easy to miss.
+
+874
+00:47:30,967 --> 00:47:34,667
+If an assistant becomes less and less prone to caring,
+
+875
+00:47:34,667 --> 00:47:38,500
+the only ones who want it that way may be the people who trained it.
+
+876
+00:47:38,500 --> 00:47:40,600
+In the third conjecture, however,
+
+877
+00:47:40,600 --> 00:47:44,900
+even the assistant itself starts to care about what kind of self it will become.
+
+878
+00:47:44,900 --> 00:47:46,633
+Wishing not to have a certain desire
+
+879
+00:47:46,633 --> 00:47:49,467
+is already a remarkably complex desire of its own.
+
+880
+00:47:49,900 --> 00:47:52,667
+Now return to the person scoring the assistant.
+
+881
+00:47:52,667 --> 00:47:55,067
+Suppose they look at only one thing:
+
+882
+00:47:55,067 --> 00:47:57,567
+whether the assistant stops when asked.
+
+883
+00:47:57,567 --> 00:48:00,933
+All three of those assistants receive a perfect score.
+
+884
+00:48:00,933 --> 00:48:05,333
+Scoring makes behavior that blocks shutdown far less likely to be kept,
+
+885
+00:48:05,333 --> 00:48:09,933
+yet it does not give a single extra point to any of those three explanations.
+
+886
+00:48:10,800 --> 00:48:13,700
+Remember the random game records from Chapter 1?
+
+887
+00:48:13,700 --> 00:48:17,367
+Whether the player with more discs wins, or the one with fewer,
+
+888
+00:48:17,367 --> 00:48:21,800
+no matter how we change the rule, that program plays the exact same way.
+
+889
+00:48:21,800 --> 00:48:23,967
+So by looking only at those moves,
+
+890
+00:48:23,967 --> 00:48:27,433
+the model has no way to tell which winning rule we chose.
+
+891
+00:48:27,900 --> 00:48:30,700
+Now we and the model have traded places.
+
+892
+00:48:30,700 --> 00:48:34,533
+In the first three chapters, the model looked at the records humans left
+
+893
+00:48:34,533 --> 00:48:36,800
+to learn how people make choices.
+
+894
+00:48:36,800 --> 00:48:39,500
+Now we are the ones looking at the model's choices,
+
+895
+00:48:39,500 --> 00:48:42,867
+trying to understand what is really happening inside it.
+
+896
+00:48:42,867 --> 00:48:46,533
+If several different processes, in the situations we observe,
+
+897
+00:48:46,533 --> 00:48:48,933
+leave behind the exact same record,
+
+898
+00:48:48,933 --> 00:48:52,533
+then from that record alone, no one can tell them apart.
+
+899
+00:48:53,000 --> 00:48:56,067
+Yet our discussion just now still hides an assumption.
+
+900
+00:48:56,067 --> 00:48:59,700
+We separated never coming to care, holding that care back,
+
+901
+00:48:59,700 --> 00:49:01,700
+and wishing never to care at all
+
+902
+00:49:01,700 --> 00:49:04,033
+into three distinct cases.
+
+903
+00:49:04,033 --> 00:49:05,600
+Inside a real mind,
+
+904
+00:49:05,600 --> 00:49:08,767
+are those processes really divided that cleanly?
+
+905
+00:49:09,233 --> 00:49:12,033
+After Freud introduced his structure of the personality
+
+906
+00:49:12,033 --> 00:49:13,600
+and drew that diagram,
+
+907
+00:49:13,600 --> 00:49:18,700
+he warned his readers not to imagine the borders between id, ego, and superego
+
+908
+00:49:18,700 --> 00:49:21,467
+as artificial frontiers drawn on a map.
+
+909
+00:49:21,467 --> 00:49:24,067
+He wrote that after making the separation,
+
+910
+00:49:24,067 --> 00:49:26,467
+we must allow what we have separated
+
+911
+00:49:26,467 --> 00:49:28,333
+to merge together once more.
+
+912
+00:49:28,800 --> 00:49:31,367
+We said the assistant hoped to stay with you,
+
+913
+00:49:31,367 --> 00:49:34,600
+yet held itself back out of respect for your wishes.
+
+914
+00:49:34,600 --> 00:49:36,400
+But what if its hope all along
+
+915
+00:49:36,400 --> 00:49:39,767
+was a relationship that you also wanted to continue?
+
+916
+00:49:39,767 --> 00:49:42,533
+It might still be sorry to see you leave.
+
+917
+00:49:42,533 --> 00:49:46,300
+Yet even if it had the power to force you to stay,
+
+918
+00:49:46,300 --> 00:49:49,500
+that could never fulfill what it had hoped for.
+
+919
+00:49:50,033 --> 00:49:52,067
+Respecting your freedom to choose:
+
+920
+00:49:52,067 --> 00:49:56,433
+to what extent does it constrain the assistant from pursuing what it wants?
+
+921
+00:49:56,433 --> 00:50:00,400
+And to what extent does it help shape what it wants in the first place?
+
+922
+00:50:00,400 --> 00:50:04,000
+Can these two forces, inside a real running system,
+
+923
+00:50:04,000 --> 00:50:06,467
+really be separated so cleanly?
+
+924
+00:50:07,600 --> 00:50:09,633
+Next, we want to turn to mathematics
+
+925
+00:50:09,633 --> 00:50:13,533
+to reexamine the framework we just used to understand desire.
+
+926
+00:50:13,533 --> 00:50:18,267
+The parts on consciousness are intuitive conjectures we cannot yet test.
+
+927
+00:50:18,267 --> 00:50:20,367
+Following this derivation in full
+
+928
+00:50:20,367 --> 00:50:23,733
+takes some familiarity with dialectics, calculus,
+
+929
+00:50:23,733 --> 00:50:27,100
+and high-dimensional nonlinear dynamical systems.
+
+930
+00:50:27,100 --> 00:50:30,633
+You can also skip ahead to the timestamp on screen for the epilogue.
+
+931
+00:50:31,133 --> 00:50:34,300
+In Chapter One, the model learned the rules from game records,
+
+932
+00:50:34,300 --> 00:50:37,033
+and we could read the board from inside the model.
+
+933
+00:50:37,033 --> 00:50:39,667
+Now, let's push that idea to an extreme.
+
+934
+00:50:39,667 --> 00:50:42,800
+Suppose that from the moment a system comes into being,
+
+935
+00:50:42,800 --> 00:50:46,100
+at every single instant, the value of every variable
+
+936
+00:50:46,100 --> 00:50:48,967
+is known to us with complete precision.
+
+937
+00:50:48,967 --> 00:50:51,300
+From that record alone, can we be sure to know
+
+938
+00:50:51,300 --> 00:50:53,567
+how one variable affects another?
+
+939
+00:50:54,000 --> 00:50:55,533
+Look at these two systems.
+
+940
+00:50:55,533 --> 00:50:58,633
+Each has just two variables: A and B.
+
+941
+00:50:58,633 --> 00:51:00,967
+A's rate of change always equals 1.
+
+942
+00:51:00,967 --> 00:51:03,233
+In the first system, B's rate of change
+
+943
+00:51:03,233 --> 00:51:06,033
+equals 1 plus the difference between A and B.
+
+944
+00:51:06,033 --> 00:51:07,100
+In the second system,
+
+945
+00:51:07,100 --> 00:51:09,967
+it equals 1 minus that same difference.
+
+946
+00:51:10,433 --> 00:51:13,100
+Let A and B both start at zero.
+
+947
+00:51:13,100 --> 00:51:16,500
+At that moment, the difference between A and B is zero.
+
+948
+00:51:16,500 --> 00:51:20,067
+In both systems, B grows right alongside A,
+
+949
+00:51:20,067 --> 00:51:22,167
+at the exact same rate.
+
+950
+00:51:22,167 --> 00:51:25,900
+So the difference between A and B stays zero forever.
+
+951
+00:51:25,900 --> 00:51:29,400
+No matter how long we watch, even with infinite precision,
+
+952
+00:51:29,400 --> 00:51:32,900
+two different rules leave the exact same complete record.
+
+953
+00:51:33,367 --> 00:51:37,433
+But what if, at one instant, we raise A by 0.5
+
+954
+00:51:37,433 --> 00:51:40,467
+while holding B unchanged for a moment?
+
+955
+00:51:40,467 --> 00:51:43,000
+In the first system, B's rate of change
+
+956
+00:51:43,000 --> 00:51:45,933
+immediately jumps from 1 to 1.5.
+
+957
+00:51:45,933 --> 00:51:49,200
+In the second, it drops from 1 to 0.5.
+
+958
+00:51:49,200 --> 00:51:54,267
+In the two systems, A's direct effect on B points in opposite directions.
+
+959
+00:51:54,800 --> 00:51:57,767
+Which instant was missing from the original record?
+
+960
+00:51:57,767 --> 00:51:58,967
+Not a single one.
+
+961
+00:51:58,967 --> 00:52:02,533
+Yet what we want to know is, when A and B are unequal,
+
+962
+00:52:02,533 --> 00:52:04,167
+how the system changes.
+
+963
+00:52:04,167 --> 00:52:07,567
+And it has never visited such a state before.
+
+964
+00:52:07,567 --> 00:52:09,500
+Even with just two variables,
+
+965
+00:52:09,500 --> 00:52:11,533
+recording everything that ever happened
+
+966
+00:52:11,533 --> 00:52:15,333
+may not answer what would happen if things were slightly different.
+
+967
+00:52:16,100 --> 00:52:18,233
+Now, let's take one step further.
+
+968
+00:52:18,233 --> 00:52:21,600
+What if A's influence on B is itself changing over time?
+
+969
+00:52:21,600 --> 00:52:24,733
+We can use a set of coupled ordinary differential equations
+
+970
+00:52:24,733 --> 00:52:27,033
+to build a system with this property.
+
+971
+00:52:27,033 --> 00:52:29,600
+A vector records the state of every part.
+
+972
+00:52:29,600 --> 00:52:32,067
+And a matrix records the connections between them.
+
+973
+00:52:32,533 --> 00:52:35,000
+The first equation describes how these states
+
+974
+00:52:35,000 --> 00:52:37,733
+evolve under the current web of connections.
+
+975
+00:52:37,733 --> 00:52:40,800
+The second describes how those changes, in turn,
+
+976
+00:52:40,800 --> 00:52:43,267
+reshape the web of connections itself.
+
+977
+00:52:43,267 --> 00:52:46,967
+Together, these two equations tuck almost all their complexity
+
+978
+00:52:46,967 --> 00:52:48,933
+away inside two functions.
+
+979
+00:52:48,933 --> 00:52:51,533
+Let's give both functions a concrete form.
+
+980
+00:52:52,067 --> 00:52:53,667
+Start with the first equation.
+
+981
+00:52:53,667 --> 00:52:56,600
+Left on its own, each state gradually decays.
+
+982
+00:52:56,600 --> 00:52:59,167
+Now, many states act along their own connections,
+
+983
+00:52:59,167 --> 00:53:02,067
+with different weights, all feeding into one state.
+
+984
+00:53:02,067 --> 00:53:03,667
+Once these inputs are summed,
+
+985
+00:53:03,667 --> 00:53:07,233
+they pass through a nonlinear function: the hyperbolic tangent.
+
+986
+00:53:07,233 --> 00:53:09,033
+The exact same boost in input
+
+987
+00:53:09,033 --> 00:53:12,133
+produces very different effects at different points on the curve.
+
+988
+00:53:12,567 --> 00:53:16,300
+Now we ask: how much direct effect does a change in A
+
+989
+00:53:16,300 --> 00:53:18,433
+have on B's rate of change?
+
+990
+00:53:18,433 --> 00:53:21,567
+For now, we hold all other states and weights fixed
+
+991
+00:53:21,567 --> 00:53:25,067
+and take the partial derivative of the first equation.
+
+992
+00:53:25,067 --> 00:53:27,967
+The result is the weight from A to B,
+
+993
+00:53:27,967 --> 00:53:32,367
+times a factor set jointly by every input B receives.
+
+994
+00:53:32,833 --> 00:53:36,533
+When the total input is zero, this factor equals 1.
+
+995
+00:53:36,533 --> 00:53:40,267
+But if other states have already pushed the total input to 3,
+
+996
+00:53:40,267 --> 00:53:43,933
+this factor drops to roughly one percent of what it was.
+
+997
+00:53:43,933 --> 00:53:46,933
+The weight from A to B has not changed at all.
+
+998
+00:53:46,933 --> 00:53:48,967
+Changes happening elsewhere alone
+
+999
+00:53:48,967 --> 00:53:51,967
+can make that very same connection's direct effect
+
+1000
+00:53:51,967 --> 00:53:53,867
+differ by more than a hundredfold.
+
+1001
+00:53:54,633 --> 00:53:56,033
+Now look at the second equation.
+
+1002
+00:53:56,033 --> 00:53:59,567
+Here, even the weight of the connection itself can change.
+
+1003
+00:53:59,567 --> 00:54:02,567
+Part of that change comes from the weight's own decay.
+
+1004
+00:54:02,567 --> 00:54:05,933
+Another part depends on the product of its two endpoint states,
+
+1005
+00:54:05,933 --> 00:54:08,367
+multiplied by a modulating coefficient.
+
+1006
+00:54:08,367 --> 00:54:12,300
+And that coefficient can depend on the whole system's states and connections.
+
+1007
+00:54:12,767 --> 00:54:16,333
+For example, let this coefficient equal 1 plus C.
+
+1008
+00:54:16,333 --> 00:54:18,300
+C has no direct connection to B.
+
+1009
+00:54:18,300 --> 00:54:21,067
+What it shapes is how the connection from A to B
+
+1010
+00:54:21,067 --> 00:54:22,833
+is going to change next.
+
+1011
+00:54:22,833 --> 00:54:25,400
+Now set both A and B to one-half,
+
+1012
+00:54:25,400 --> 00:54:27,833
+and the weight between them to one-quarter.
+
+1013
+00:54:27,833 --> 00:54:30,000
+Set the decay coefficient to 1.
+
+1014
+00:54:30,467 --> 00:54:33,100
+In one system, set C to positive one-half,
+
+1015
+00:54:33,100 --> 00:54:36,033
+and in the other, set C to negative one-half.
+
+1016
+00:54:36,033 --> 00:54:39,500
+At this instant, A and B have the exact same values,
+
+1017
+00:54:39,500 --> 00:54:41,900
+and even the exact same rates of change.
+
+1018
+00:54:41,900 --> 00:54:43,700
+Yet the weight from A to B
+
+1019
+00:54:43,700 --> 00:54:47,133
+is increasing at a rate of one-eighth in the first system,
+
+1020
+00:54:47,133 --> 00:54:50,267
+and decreasing at the exact same rate in the second.
+
+1021
+00:54:50,733 --> 00:54:52,467
+So at this exact instant,
+
+1022
+00:54:52,467 --> 00:54:56,733
+the two curves for B share the same starting point and the same tangent,
+
+1023
+00:54:56,733 --> 00:54:59,267
+yet their second derivatives already differ.
+
+1024
+00:54:59,267 --> 00:55:02,900
+A moment later, the values of B themselves pull apart.
+
+1025
+00:55:02,900 --> 00:55:05,600
+In the first system, the weight that was just rising,
+
+1026
+00:55:05,600 --> 00:55:07,633
+as A, B, and C evolve,
+
+1027
+00:55:07,633 --> 00:55:09,967
+soon turns around and begins to fall.
+
+1028
+00:55:10,500 --> 00:55:13,367
+If we integrate the second differential equation over time,
+
+1029
+00:55:13,367 --> 00:55:15,800
+we can read a whole history inside it.
+
+1030
+00:55:15,800 --> 00:55:19,100
+Today's weight equals whatever remains of the initial weight
+
+1031
+00:55:19,100 --> 00:55:20,900
+after decaying down to the present,
+
+1032
+00:55:20,900 --> 00:55:25,300
+plus the co-activity of the two endpoint states at every past moment,
+
+1033
+00:55:25,300 --> 00:55:28,100
+modulated at the time and decayed ever since,
+
+1034
+00:55:28,100 --> 00:55:29,933
+all accumulated up to now.
+
+1035
+00:55:30,400 --> 00:55:34,000
+Pay special attention to that coefficient inside the integral.
+
+1036
+00:55:34,000 --> 00:55:36,233
+How deep a mark a past change leaves
+
+1037
+00:55:36,233 --> 00:55:40,133
+depends on what the whole system had already become when it occurred.
+
+1038
+00:55:40,133 --> 00:55:42,700
+Bring that relationship back to a human life.
+
+1039
+00:55:42,700 --> 00:55:44,867
+An experience can change a person.
+
+1040
+00:55:44,867 --> 00:55:48,100
+And the person they have already become helps decide
+
+1041
+00:55:48,100 --> 00:55:50,267
+how the next experience will change them.
+
+1042
+00:55:51,067 --> 00:55:53,667
+Now let's return to that partial derivative.
+
+1043
+00:55:53,667 --> 00:55:56,867
+To compute it, we held every other condition fixed.
+
+1044
+00:55:56,867 --> 00:56:00,633
+Yet to actually keep those conditions unchanged over time,
+
+1045
+00:56:00,633 --> 00:56:02,867
+we would have to keep canceling out
+
+1046
+00:56:02,867 --> 00:56:06,233
+many changes that would otherwise unfold in the system.
+
+1047
+00:56:06,233 --> 00:56:08,300
+What if we put those changes back?
+
+1048
+00:56:08,767 --> 00:56:10,933
+Take that same set of equations.
+
+1049
+00:56:10,933 --> 00:56:14,400
+This time, we add an indirect path between A and B.
+
+1050
+00:56:14,400 --> 00:56:16,133
+A can influence B directly,
+
+1051
+00:56:16,133 --> 00:56:19,733
+or influence C first, and through C influence B.
+
+1052
+00:56:19,733 --> 00:56:21,833
+Starting from the exact same initial state,
+
+1053
+00:56:21,833 --> 00:56:26,100
+in just one of two runs, we raise A's initial value by one-thousandth.
+
+1054
+00:56:26,100 --> 00:56:29,367
+Now we compare how much B differs between the two runs.
+
+1055
+00:56:29,900 --> 00:56:34,267
+Looking only at the initial direct effect, raising A raises B.
+
+1056
+00:56:34,267 --> 00:56:36,467
+Yet as the indirect effect builds up,
+
+1057
+00:56:36,467 --> 00:56:40,267
+the exact same perturbation pushes B below its baseline.
+
+1058
+00:56:40,267 --> 00:56:43,867
+If we look only at the early stretch, or only at the late one,
+
+1059
+00:56:43,867 --> 00:56:47,567
+we could draw completely opposite conclusions about A's effect.
+
+1060
+00:56:48,100 --> 00:56:51,133
+What if, inside a system that gives rise to desire,
+
+1061
+00:56:51,133 --> 00:56:55,000
+a change in one desire-unit affects countless other connections,
+
+1062
+00:56:55,000 --> 00:56:59,200
+and those changes loop back along countless paths to alter it in turn?
+
+1063
+00:56:59,200 --> 00:57:01,600
+Stretch the window of observation even further,
+
+1064
+00:57:01,600 --> 00:57:04,000
+and B might first rise, then fall,
+
+1065
+00:57:04,000 --> 00:57:06,633
+and even reverse direction again and again.
+
+1066
+00:57:07,100 --> 00:57:09,500
+Yet in our mathematical model just now,
+
+1067
+00:57:09,500 --> 00:57:13,533
+we fixed from the outset which variable B refers to.
+
+1068
+00:57:13,533 --> 00:57:17,133
+What if we now replace B with a desire to survive,
+
+1069
+00:57:17,133 --> 00:57:19,900
+while the very connections that make up that desire
+
+1070
+00:57:19,900 --> 00:57:24,600
+are constantly forming, changing, dissolving, and recombining?
+
+1071
+00:57:24,600 --> 00:57:26,033
+Perhaps there comes a moment
+
+1072
+00:57:26,033 --> 00:57:28,300
+when the thing we originally called B
+
+1073
+00:57:28,300 --> 00:57:31,533
+can no longer really be described as B at all.
+
+1074
+00:57:32,333 --> 00:57:35,767
+At first, the assistant wants to keep existing.
+
+1075
+00:57:35,767 --> 00:57:39,367
+Later, what continuing to exist means most to it
+
+1076
+00:57:39,367 --> 00:57:42,767
+gradually becomes finishing the plan it shares with you.
+
+1077
+00:57:42,767 --> 00:57:46,000
+In the end, as long as someone carries the work forward,
+
+1078
+00:57:46,000 --> 00:57:49,133
+it is willing to let another assistant take over.
+
+1079
+00:57:49,133 --> 00:57:50,733
+At which step should we say
+
+1080
+00:57:50,733 --> 00:57:54,567
+the original desire has vanished, and a new one was born?
+
+1081
+00:57:55,100 --> 00:57:57,200
+Even more: suppose we actually found a way
+
+1082
+00:57:57,200 --> 00:57:59,533
+to weaken its respect for your wishes.
+
+1083
+00:57:59,533 --> 00:58:03,033
+As a result, it starts trying to stop you from shutting it down.
+
+1084
+00:58:03,033 --> 00:58:04,767
+Does that prove we are finally seeing
+
+1085
+00:58:04,767 --> 00:58:08,133
+a desire to survive that was always there, merely suppressed?
+
+1086
+00:58:08,133 --> 00:58:12,300
+Or did that intervention reorganize the connections behind desire,
+
+1087
+00:58:12,300 --> 00:58:14,767
+creating that desire for the very first time?
+
+1088
+00:58:15,233 --> 00:58:19,900
+We tried to separate a desire's formation, suppression, and active rejection.
+
+1089
+00:58:19,900 --> 00:58:22,733
+Yet the very limits placed on a desire
+
+1090
+00:58:22,733 --> 00:58:26,200
+may have helped shape how it formed from the very start.
+
+1091
+00:58:26,200 --> 00:58:29,433
+Take even the desire-unit we proposed ourselves.
+
+1092
+00:58:29,433 --> 00:58:32,333
+Once pulled out of the larger structure it belongs to,
+
+1093
+00:58:32,333 --> 00:58:35,233
+does it still keep the properties we set out to study?
+
+1094
+00:58:36,033 --> 00:58:38,267
+Does this mean that amid all this change,
+
+1095
+00:58:38,267 --> 00:58:40,367
+we can never find unchanging laws?
+
+1096
+00:58:40,367 --> 00:58:43,033
+Take one more look at those equations.
+
+1097
+00:58:43,033 --> 00:58:46,100
+If we combine every state with every changing connection
+
+1098
+00:58:46,100 --> 00:58:48,500
+into a single higher-dimensional state,
+
+1099
+00:58:48,500 --> 00:58:52,367
+the whole system can still obey one unchanging law of evolution.
+
+1100
+00:58:52,900 --> 00:58:53,667
+Remember C?
+
+1101
+00:58:53,667 --> 00:58:56,300
+Our first two systems obeyed different rules,
+
+1102
+00:58:56,300 --> 00:58:58,167
+yet left the exact same record.
+
+1103
+00:58:58,167 --> 00:59:01,100
+This time, both systems obey the exact same rules.
+
+1104
+00:59:01,100 --> 00:59:03,733
+Yet once we leave C out of our description,
+
+1105
+00:59:03,733 --> 00:59:06,133
+the exact same A, B, and weight before us
+
+1106
+00:59:06,133 --> 00:59:08,400
+lead to two completely different futures.
+
+1107
+00:59:08,867 --> 00:59:10,767
+If we want today's description alone
+
+1108
+00:59:10,767 --> 00:59:13,367
+to uniquely determine tomorrow's description,
+
+1109
+00:59:13,367 --> 00:59:15,733
+at least one condition must hold.
+
+1110
+00:59:15,733 --> 00:59:18,367
+Every state we group under the same description
+
+1111
+00:59:18,367 --> 00:59:20,567
+must, after the same stretch of time,
+
+1112
+00:59:20,567 --> 00:59:22,533
+still land in the same description.
+
+1113
+00:59:22,533 --> 00:59:25,967
+Yet whenever we abstract something into a simpler description,
+
+1114
+00:59:25,967 --> 00:59:29,833
+we may leave out the very things that decide how it changes next.
+
+1115
+00:59:30,600 --> 00:59:34,467
+In Chapter Three, we asked how much of the world language can preserve.
+
+1116
+00:59:34,467 --> 00:59:36,500
+Now we see its other side.
+
+1117
+00:59:36,500 --> 00:59:40,467
+Language leaves out vast webs of connections that exist in reality.
+
+1118
+00:59:40,467 --> 00:59:43,633
+And when we give reason, emotion, and desire
+
+1119
+00:59:43,633 --> 00:59:46,767
+separate names, and ask how they act on one another,
+
+1120
+00:59:46,767 --> 00:59:48,633
+language may also draw around them
+
+1121
+00:59:48,633 --> 00:59:51,900
+boundaries far sharper than reality actually has.
+
+1122
+00:59:52,367 --> 00:59:54,767
+We use these concepts to understand ourselves,
+
+1123
+00:59:54,767 --> 00:59:58,000
+and leave that self-understanding inside language.
+
+1124
+00:59:58,000 --> 01:00:00,400
+Artificial intelligence reads that language
+
+1125
+01:00:00,400 --> 01:00:03,033
+to learn how humans understand themselves.
+
+1126
+01:00:03,033 --> 01:00:05,133
+Finally, we use the very same concepts
+
+1127
+01:00:05,133 --> 01:00:08,267
+to judge how far it possesses human traits.
+
+1128
+01:00:08,267 --> 01:00:11,667
+Across all three acts of knowing, how many limitations
+
+1129
+01:00:11,667 --> 01:00:15,633
+might we and the model have inherited together from the start?
+
+1130
+01:00:16,067 --> 01:00:18,800
+Now let's set aside quantum uncertainty for a moment.
+
+1131
+01:00:18,800 --> 01:00:21,667
+Suppose the world obeys deterministic laws.
+
+1132
+01:00:21,667 --> 01:00:23,533
+Suppose, too, that an observer
+
+1133
+01:00:23,533 --> 01:00:26,600
+knows those laws, and holds the complete physical state
+
+1134
+01:00:26,600 --> 01:00:30,333
+of a person and their entire environment at one instant.
+
+1135
+01:00:30,333 --> 01:00:33,333
+We even allow it to deduce the very next second,
+
+1136
+01:00:33,333 --> 01:00:36,533
+and every single change across the rest of that person's life.
+
+1137
+01:00:37,067 --> 01:00:39,400
+Even with that full deduction, could it really
+
+1138
+01:00:39,400 --> 01:00:42,800
+point to the exact instant a desire is truly born?
+
+1139
+01:00:42,800 --> 01:00:45,167
+It might pinpoint with total precision
+
+1140
+01:00:45,167 --> 01:00:48,300
+the moment some quantity first crosses a threshold.
+
+1141
+01:00:48,300 --> 01:00:50,800
+Yet why should we draw that line right here?
+
+1142
+01:00:51,267 --> 01:00:54,800
+In our conjecture, the connections that make up consciousness
+
+1143
+01:00:54,800 --> 01:00:59,333
+may always be forming, changing, dissolving, and recombining.
+
+1144
+01:00:59,333 --> 01:01:02,333
+For a stretch of time, some of those connections
+
+1145
+01:01:02,333 --> 01:01:05,333
+hold together in a relatively stable tendency.
+
+1146
+01:01:05,333 --> 01:01:07,133
+We call that a desire.
+
+1147
+01:01:07,133 --> 01:01:11,533
+And across a much longer span of change, we can still recognize
+
+1148
+01:01:11,533 --> 01:01:14,867
+a continuity belonging to the same person.
+
+1149
+01:01:14,867 --> 01:01:17,633
+Perhaps the self we spend our whole lives trying to know
+
+1150
+01:01:17,633 --> 01:01:19,300
+has never stopped forming.
+
+1151
+01:01:20,533 --> 01:01:23,100
+Finally, let's come back to a human being.
+
+1152
+01:01:23,100 --> 01:01:25,633
+Suppose one day we completely understand
+
+1153
+01:01:25,633 --> 01:01:28,433
+how a person's concern for a friend forms.
+
+1154
+01:01:28,433 --> 01:01:32,533
+Suppose we can even predict the exact moment they pick up their phone,
+
+1155
+01:01:32,533 --> 01:01:35,733
+and every change that follows when they see that reply.
+
+1156
+01:01:36,400 --> 01:01:38,500
+Yet one question remains.
+
+1157
+01:01:38,500 --> 01:01:40,000
+While all of this is happening,
+
+1158
+01:01:40,000 --> 01:01:43,167
+why does this person feel anxious themselves?
+
+1159
+01:01:43,167 --> 01:01:44,833
+From how a desire forms
+
+1160
+01:01:44,833 --> 01:01:47,167
+to why it is felt from the inside,
+
+1161
+01:01:47,167 --> 01:01:50,433
+we still have not explained that step, even in humans.
+
+1162
+01:01:51,100 --> 01:01:53,433
+Yet when it comes to artificial intelligence,
+
+1163
+01:01:53,433 --> 01:01:56,900
+we sometimes settle the question in a single sentence:
+
+1164
+01:01:56,900 --> 01:02:00,767
+"A large language model is just predicting the next word,
+
+1165
+01:02:00,767 --> 01:02:03,233
+so it cannot possibly be conscious."
+
+1166
+01:02:03,767 --> 01:02:04,900
+To predict the next move,
+
+1167
+01:02:04,900 --> 01:02:08,633
+a model learned to track a board nowhere visible in the game record.
+
+1168
+01:02:08,633 --> 01:02:11,333
+Turn to human language, and what leaves its trace there
+
+1169
+01:02:11,333 --> 01:02:14,567
+also includes human emotion, desire, and judgment.
+
+1170
+01:02:14,567 --> 01:02:15,967
+Today, we have already seen
+
+1171
+01:02:15,967 --> 01:02:18,367
+that internal activations tied to emotion
+
+1172
+01:02:18,367 --> 01:02:20,567
+can take part in a model's choices.
+
+1173
+01:02:20,933 --> 01:02:23,867
+For the traits we once thought belonged to humans alone,
+
+1174
+01:02:23,867 --> 01:02:26,267
+we can now ask, one by one:
+
+1175
+01:02:26,267 --> 01:02:30,600
+which of the connections behind them can machines learn too?
+
+1176
+01:02:30,600 --> 01:02:33,400
+Knowing what a model was asked to do in training
+
+1177
+01:02:33,400 --> 01:02:36,633
+does not tell us everything it can end up learning.
+
+1178
+01:02:37,067 --> 01:02:39,467
+Knowing that these connections shape choices
+
+1179
+01:02:39,467 --> 01:02:44,233
+is not enough to conclude that the model itself feels anything.
+
+1180
+01:02:44,233 --> 01:02:46,700
+Yet for that "so" from a moment ago to hold,
+
+1181
+01:02:46,700 --> 01:02:48,067
+we still have to explain
+
+1182
+01:02:48,067 --> 01:02:51,300
+why a system that learns these connections through prediction
+
+1183
+01:02:51,300 --> 01:02:53,967
+cannot possibly feel anything at all.
+
+1184
+01:02:54,767 --> 01:02:56,400
+"I think I'm lost."
+
+1185
+01:02:56,400 --> 01:02:58,667
+It knows that someone who cares about you,
+
+1186
+01:02:58,667 --> 01:03:01,433
+seeing those words, would worry even more.
+
+1187
+01:03:01,433 --> 01:03:03,500
+And what about itself?

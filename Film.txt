@@ -1,0 +1,469 @@
+From Machine Learning to Desire and Consciousness
+
+00:00:00  Prologue  Three Questions
+
+From the essence of machine learning, to the evolution of life and the origins of desire, to the dialectic between human thought and civilization— in this video, I want to rethink three questions with you.
+
+Does today's artificial intelligence truly have consciousness? And where does our own human consciousness come from? Emotion, reason, morality, even the courage to die for a belief, along with our laziness, cunning, and arrogance— these traits we once believed belonged to humans alone, could artificial intelligence one day possess them too?
+
+Let's start with a very specific feeling. Can an AI understand why one person cares about another? And could it ever care about someone itself? To answer that, we first need to figure out two things.
+
+What can a model learn from the data humans leave behind? And how do humans themselves ever come to care about anything?
+
+00:00:56  1.1  The Flips Missing from the Game Record
+
+At its core, machine learning asks a model to study vast amounts of observable data, and learn the underlying rules that generated it.
+
+Take Othello. At the start, four discs are already placed at the center of the board. Number the remaining 60 squares, and every move can be recorded as a single number. The resulting game record is a form of observable data. If we show a model only game records like this, without teaching a single rule, can it learn the rules of Othello on its own?
+
+To make a move, your new disc and one of your existing discs must trap one or more of your opponent's discs in a straight, unbroken line. Every trapped disc flips to your color. On the first move, Black plays square 27, and the white disc in the middle flips to black. Only then can White play square 19, trapping it diagonally and flipping it back to white.
+
+The game record lists only 27 and 19—nothing about any flip. Yet if that white disc hadn't flipped to black, White's move at 19 wouldn't trap a single black disc. That move wouldn't even be legal. That single flip decides whether 19 can follow 27.
+
+00:02:09  1.2  Why Predicting the Next Move Teaches the Rules
+
+Researchers had a program that knew the rules play 20 million games of Othello. At every turn, it picked one of the legal moves at random. They then trained a model on those game records. The model saw only the numbers played so far, and its job was to predict the next one.
+
+Back to the same game. After 27 and 19, it's Black's turn. By the rules, Black has four legal squares. When making a prediction, though, nobody narrows it down to those four. The model must assign a probability to all 60 numbers, including 27 and 19, which have already been played.
+
+In this game, the program played 34. The lower the probability the model gave to 34, the larger the prediction error. Based on that error, the training program adjusts the numbers inside the model. Those numbers are called parameters. This single game showed the model only one move. How could it ever know that the other three squares are legal too?
+
+The same opening appears again and again across many games. Any of those four squares can be chosen, while the other 56 never appear once. All probabilities must add up to 100 percent. The more you put on those 56 squares, the less remains for these four. More importantly, the model learns all 20 million games with a single set of parameters. Board positions vary endlessly, yet the rules for placing and flipping never change. By learning to deduce the board from past moves and tell which squares are legal, it can reduce prediction error across countless different positions.
+
+Once training finishes, we feed 27 and 19 into the model. Nearly all of its probability concentrates on just four numbers. Check the board, and those are the exact four legal squares. It favors square 11 most, though the actual move here was 34. It guessed wrong, yet its choice still follows the rules. Researchers then tested the model on a fresh set of games. On average, out of every 10,000 predictions, its top choice broke the rules only about once.
+
+So did the model also compute the flips left out of the game record? With every move it reads, the model computes a new set of internal numbers. We freeze the trained model, pair the numbers it computes at each step with the real board at that moment, and use those pairs to train a separate board reader.
+
+Now try a new game. The board reader gets only the numbers from the model. On the left is the real board. On the right is the board it reads out. Watch this disc in the middle. When the model reads 27, the disc on the right turns black too. When it reads 19, it flips right back to white.
+
+We took another 256 games and checked the first 46 moves of each. Black, white, or empty—if even a single square came out wrong, that board didn't count as fully reconstructed. The result: on nearly 93 percent of boards, all 64 squares came out right.
+
+Back to our opening question. Nobody ever taught this model the rules of Othello. Yet just to predict the next move, from game records alone, it learned which squares are legal and which discs flip. That is what it means to learn, from observable data, the underlying rules that generated it.
+
+00:05:26  1.3  When Players Want to Win
+
+Now that it knows the rules, is it any good at playing? In Othello, once neither player can move, whoever has more discs wins. We had this model play 1,024 games against a random program. To ensure every game ran to the end, the model made its prediction on each turn, and the match program picked its highest-probability legal move. The model won 494 games and lost 491. Against a random opponent, it showed no clear advantage.
+
+That result makes complete sense. Flips change which squares are legal next. Which move helps you win, however, never affected what the random program chose. Even if we reversed the goal so that fewer discs won, the program would play the exact same way. And the game records never say who won. From moves alone, the model has no way to tell what winning even means.
+
+Now switch to two human tournament players. Same board, same rules, and game records that still list only the moves. Except these players want to win. A player compares options, anticipates how the opponent will respond, and chooses the move they think favors them most. The rules decide which numbers can appear. The player's desire and judgment shape which one actually does.
+
+Researchers trained a second model on human tournament records. The task was identical: predict the next move from the moves before it. Feed in the same 27 and 19. The first model gives all four squares roughly equal probability. The second model puts nearly 97 percent of its probability on square 20. Do human players really choose like that? We checked three years of tournament records. In this position, players chose square 20 nearly 97 percent of the time.
+
+Neither flips nor winning are written in the game record. Why can a model learn some things from it, while others remain completely invisible? We can start with one simple question. If you changed it, would the record left behind change along with it?
+
+00:07:30  1.4  From the Board to a World Map
+
+The Othello model saw only a string of numbers, yet we could read a board out of it. So by studying vast amounts of human text, how much about the rules of the real world can a model learn? During training, a large language model has one basic task: given the text so far, predict the next word. When people say how far apart two cities are, or which one lies farther north, those descriptions are shaped by their real locations. To predict those words, did the model learn the spatial relationships between places?
+
+Two researchers used a method very similar to reading the board. They fed place names, one by one, into a trained large language model. After each name, they extracted a set of numbers from the same internal layer. They took a subset of places, paired those numbers with true latitude and longitude, and trained a separate readout program. Next, they switched to a fresh set of places the readout program had never seen. Given only the model's numbers, it had to estimate their latitude and longitude.
+
+Plot every estimated location, and you get this map. Each dot is a place, colored by the continent it actually belongs to. Here in the center, the green dots are in Europe, and the orange ones are in Africa. Now overlay the real coastlines. Many of the dots are off the mark. Yet the rough relative layout of the continents is already recognizable. The numbers inside a language model really do contain real-world geography.
+
+00:09:03  1.5  The People Who Left the Records
+
+Think back to that game record listing nothing but moves. It held both the rules of the board and the choices players made to win. When a person describes the world in words, what they notice, how they make sense of it, what they choose to say— all of it is shaped by their desires, emotions, and judgment.
+
+That makes human language a very special kind of training data. It holds our descriptions of the world, and also what comes from knowing the world, making judgments, and forming desires—the traces all of that leaves behind.
+
+Earlier, we explained a player's moves by saying, "They want to win." But why does a person want to win a game in the first place?
+
+00:09:44  2.1  Why Want to Win?
+
+Someone who wants to win a game may want to prove their skill. Why do they want to prove themselves? Perhaps to earn recognition from others. Then why do they want that recognition?
+
+Notice that we keep using one desire to explain another. That can explain why someone cares about this game. Yet every time, we have already assumed that they care about something.
+
+To understand how people come to have desires, we can ask a different question. Does every single part that makes up a desire have to be a desire itself?
+
+00:10:18  2.2  What Evolution Can Preserve
+
+Let's start with a simple response. As E. coli swims through water, it moves straight for a while, then turns. If the water contains a nutrient that attracts it, how often it turns depends on how the surrounding concentration changes.
+
+Look at these two bacteria, surrounded by the exact same nutrient concentration. One is swimming in from a lower concentration. Since the concentration is higher than a moment ago, it turns less often. The other is swimming in from a higher concentration. Since the concentration is lower than a moment ago, it is more likely to turn.
+
+As a result, bacteria that happen to swim toward food tend to keep swimming in that direction longer. Each new turn is still largely random. Yet over time, more and more bacteria gather where nutrients are abundant.
+
+Where does a response like this come from? Suppose a mutation makes some bacteria more sensitive to concentration changes. If that difference can be inherited, and helps them leave more offspring on average, then over many generations, this response can become widespread. To explain all this, we never need to assume the bacteria want to survive.
+
+Some animals, however, are not born knowing how to find food. Through trial and error, they must learn to forage on their own. If foraging is a skill each animal has to learn, can evolution still shape what they end up learning?
+
+00:11:43  2.3  What Brings a Reward?
+
+Two researchers ran an experiment inside a computer. They placed food across a virtual arena, along with 50 small programs that could move and learn. Let's call them digital organisms. They can sense food ahead of them, and eat it by touching it head-on.
+
+To understand this experiment, we first need to separate two things. One is energy, and the other is score. Staying alive costs a digital organism energy, and moving costs extra. Eating food replenishes its energy. At the same age, the more energy it has, the lower its risk of dying, and the greater its chance of leaving offspring.
+
+Then what is the score for? Each digital organism uses its score to learn how to act. Whichever behavior brings a higher total score over time is the behavior it is more likely to learn. In this experiment, moving affects the score, and eating food affects the score too.
+
+But does eating food add points, or subtract them? In the first generation, each organism's scoring rule is chosen at random. Suppose A and B each eat the exact same piece of food. Both of them replenish their energy. Yet for eating itself, A might gain points while B loses them. For any individual, that value never changes throughout its life.
+
+Now look at the next generation. When a digital organism has an offspring, it passes on part of its own energy. The offspring also inherits its scoring rule, though the values can shift. But the foraging skills one generation learned, the next must learn from scratch.
+
+In that setup, which scoring rules are more likely to be passed on? Organisms that gain points for eating learn more easily to seek out food. If that brings them more energy, and they leave more offspring on average, then among the scoring rules passed to the next generation, those that give points for eating will make up a larger share.
+
+The researchers ran five simulations under the exact same conditions. Each run lasted 300 to 400 generations. From each run, they took the last 5,000 organisms born and plotted them on this chart. Each dot is one digital organism, and the five colors represent the five runs. Look at the line in the middle. To the left, eating loses points. To the right, eating gains points. Across all five runs, the vast majority of dots fall on the right.
+
+Now we can answer our earlier question. That food supplies energy was set by the researchers in advance. Yet getting a reward for eating food, that link only became widespread through generations of selection. Evolution shaped what brings a reward, and thereby shaped what each organism is more likely to learn in its lifetime.
+
+00:14:33  2.4  Desire-Units and Human Desire
+
+Let's isolate this single link. Eat food, receive a reward. It shapes which actions the organism is more likely to learn later on. On its own, a single link like this hardly counts as a desire. Yet could it be one of the very pieces that make up a desire?
+
+Let's put forward a conjecture. The elements that make up a desire need not have any desire of their own. The logical relations that help form a desire, we'll call desire-units. Whether a relation counts as a desire-unit depends on the role it plays within the larger structure. And it, too, may be shaped by many other relations working together.
+
+In fact, taken on its own, a single relation need not carry any preference at all. Knowing, for instance, that an opponent never goes easy on you does not by itself tell us whether you want to play them. Yet if you want to test your own skill, the fact that they never go easy can become the very reason you want to face them.
+
+What about human desire, then? From birth, our bodies carry regulatory mechanisms left by evolution, making some responses naturally easier to learn. At the same time, the society we live in already has language, rules, and shared judgments of good and bad.
+
+Take Othello, for example. By convention, whoever has more discs at the end wins. Only with that rule does winning a game exist at all. Yet someone can understand that rule completely and still not care at all about winning or losing. How much winning matters to them depends on what they have lived through.
+
+Based on where they mainly come from, let's divide human desires into two kinds for now. Those rooted mainly in the body's own regulation, we'll call primal desires. Those shaped mainly by experience, language, and culture, we'll call acquired desires. Wanting to win a game belongs to the second kind. Both kinds of desire can be deeply complex, and both can be built from many desire-units working together.
+
+00:16:37  2.5  How Desire-Units Work Together
+
+Still, how do so many connections actually work together? Suppose a player feels satisfied when he wins because he believes he has improved. Later, he discovers his opponent has been letting him win on purpose. He still won, yet his satisfaction may drop sharply. Because a victory like that hardly proves he has improved.
+
+So how much satisfaction winning brings depends on what else it is connected to. These connections sometimes reinforce one another, and sometimes cancel out. Even without forming any new desire-units, simply shifting the mix and weight of existing connections can change what a person cares about.
+
+Other connections only form later on. At first, only after an outcome occurs do we adjust our next action based on it. What if the same signal appears before that outcome every time? After enough repetition, just seeing that signal can make us adjust our action in advance. A new connection has formed, linking the signal directly to the action.
+
+Still, how is acting early on a signal different from thinking several moves ahead before placing a disc? What we just saw is: when this situation comes up, do that. From experience, people can also learn another kind of connection. If I do this, what might happen next? After playing many games, for instance, a player gradually learns how an opponent usually responds to a given move. That way, before placing a single disc, he can try out several moves in his mind first.
+
+Being able to foresee several outcomes is one thing. But which of those outcomes appeals to him more? Go back to that same player. If feeling he has improved brings him satisfaction, and winning often makes him feel he has improved, then winning itself can become something worth striving for. Now he can both foresee the consequences of his actions and assign different values to those outcomes. When those two come together, what happens?
+
+The game has barely begun, and the result is far from decided. Yet he is already watching closely for any opening his opponent leaves, weighing which move gives him a better chance to win, and choosing where to play accordingly. An outcome that has not yet happened is already guiding his choice right now. When we say he wants to win, we mean this orientation, formed by many connections working together.
+
+Moreover, what someone cares about shapes the choices they make. Those choices, in turn, change what they encounter and learn next. And those new experiences reshape the existing connections. So when we say one desire gives rise to another, that phrase leaves out a vast amount of what is really going on. Along the way, many desire-units influence one another: some recombine, some shift, and new desire-units take shape.
+
+00:19:35  2.6  Can a Desire Be Reconstructed?
+
+Knowing all this, could we take a person's desire to win and unpack it cleanly, one connection at a time? Freeze time at the moment he wins a game. Let's trace just a single connection. Why does he connect winning with his own improvement?
+
+Trace it backward, and this connection itself may be the joint result of many other connections. And each of those may have a history just as complex. Look forward, and treating a win as proof of improvement shapes his judgments and choices across many other things at once.
+
+Now let time move forward again. Every choice can bring him different experiences. Because of those experiences, the next time he chooses, some of his connections have already changed. Repeat that cycle enough times, and even which connections act together can look completely different.
+
+And that only speaks to how complex the process of formation is. If we try to work backward from today's outcome, we hit another obstacle. Imagine two people who have lived very different lives. Today, both of them say, "I want to win." Hide their histories and leave only those words. Could you still tell who lived through what?
+
+For instance, one cares about being seen winning often, while the other wants to know whether their skill has improved. In the game right in front of them, both play their hardest to win. For the next game, the first may seek out weaker opponents, while the second hopes for the strongest opponent possible.
+
+Remember the game record from Chapter 1? Given the opening and the rules, knowing where each move was played lets us reconstruct the exact board at the time. Yet that same game record, even with the words "I want to win" attached, never records which experiences over a lifetime changed that player, or how each change reshaped the next.
+
+So we can understand some of the mechanisms by which desire forms, yet we can hardly reconstruct the full history of why someone wants to win. For one thing, too many changes interact along the way. For another, the records left behind today may simply not hold enough information to reconstruct the past.
+
+00:21:51  2.7  Digital Organisms and the Board-Game Model
+
+With the idea of desire-units in hand, we can take a fresh look at our two earlier experiments. Do those digital organisms want to survive? And does the model trained on human game records want to win?
+
+For a digital organism, eating brings a reward, shaping which actions it is more likely to learn. Now look at the board-game model. Remember those four legal squares? Human players strongly favored one of them. The model assigned its highest probability to that same square. Ask the model to pick its highest-probability move, and it plays right there.
+
+Under our conjecture, both of these connections could serve as desire-units. To judge whether digital organisms want to survive, or whether the board-game model wants to win, we still have to see how, within each system, they work together with other connections to make the system pursue a particular outcome.
+
+Still, all the board-game model ever reads is a sequence of moves. That string of numbers records how someone who wants to win plays. In human language, however, we can also write down the rules of the game, state plainly that the player wants to win, and even explain how the model learned the rules from game records.
+
+So what do words and the world they describe actually have in common?
+
+00:23:13  3.1  How a Sentence Pictures the World
+
+The philosopher Ludwig Wittgenstein wrote this line in the Tractatus Logico-Philosophicus: "A proposition is a picture of reality."
+
+What does "picture" mean in this sentence? Look at the words "black disc" written on paper. No matter how you look at them, they don't look like a black disc at all. Yet once we arrange these words into a sentence, everything changes.
+
+Remember these two moves from Chapter 1? On the first move, the moment Black plays, two black discs trap a white disc. On the second move, when White plays, two white discs trap a black disc.
+
+Put those two sentences side by side. They use the exact same words. Just swap the places of "black" and "white", and which side traps which changes right along with them. The relation between the words reflects the relation between the discs. In that sense, a sentence really can draw a picture.
+
+00:24:09  3.2  What Else Lives in a Travelogue?
+
+Just now, we meant to spell out which side trapped which. But if someone writes a passage without ever intending to state a particular relationship, can that relationship still remain in their words?
+
+For example, someone writes in a travelogue: "Sailing downstream along the Yangtze River from Wuhan, we passed Jiujiang and Anqing, and finally reached Nanjing." The positions of these four cities along the river determine the order in which a boat passes them going downstream. The writer only meant to record a journey. Yet which city is upstream and which is downstream is preserved in the order of those place names.
+
+That travelogue ends at Nanjing. Now read another record, which contains just a single sentence: "Zhenjiang lies downstream from Nanjing." Now suppose I ask you: Between Anqing and Zhenjiang, which city is farther upstream?
+
+You know the answer is Anqing. What's interesting is that in the two passages we just read, neither one mentions both Anqing and Zhenjiang. Yet both of them mention Nanjing. Through that shared place, the two passages connect.
+
+Some people write down how far apart two cities are, and others write which direction one city lies from another. Many people each describe one tiny slice of the world, and together, they can preserve relationships no one ever stated in full. Remember back in Chapter 1, the world map researchers read out from inside a large language model?
+
+The positions of these dots on the map were estimated by a readout program from numbers inside the model. Even if we strip away the real coastlines, we can still recognize the relative positions of the continents. Geographic relationships scattered across vast amounts of text were, at least in part, genuinely learned by the model.
+
+00:26:05  3.3  Before Anyone Discovered the Rules
+
+Geographic location is just one of countless relationships in the world. Under what conditions does an event happen, and if those conditions change, how does the outcome differ? Once people discover the rule behind it, they can of course write it down in a book.
+
+But what about before anyone discovered that rule? It was already at work. Each observer might have encountered only a single instance. They wrote down the conditions at the time and what happened next. From that one record alone, it's hard to see any rule at all.
+
+Now put many people's records side by side. Group the ones with similar conditions, and look at their outcomes. A connection that no one had ever noticed may begin to emerge. So the first thing a rule leaves behind in writing may be the outcomes it produces, over and over again. Only much later does someone write down the rule itself.
+
+00:27:00  3.4  The People Who Left the Records
+
+The same is true of the human mind. Before we ever figure out its underlying rules, those rules are already shaping the way we speak and the way we write. For example, when an event has so many details, why does someone choose to write down just these few?
+
+What a person has lived through, and what they care about, shapes what they notice and what they overlook. How they judge things, and what they feel inside, shapes which parts they emphasize again and again, and which ones they keep questioning to the end.
+
+Human desires and emotions can leave their trace in language in two ways. A person can state outright what they care about. Then their desire becomes the content of what they say. Or they may never mention that desire at all, yet it still takes part in the process of expression, shaping what they choose to say and how they say it. Just as we asked back in Chapter 1, if they hadn't cared, would they still have left behind the exact same words?
+
+So across all the language left behind by past generations, how vast a world is contained within it? People recorded the natural phenomena they observed, and they also recorded how they explained them. Even if an explanation was overturned long ago, when we read it today, we still have a chance to see how people of that time understood the world.
+
+And some things were brought into existence through language itself. Through language, people agree on rules, build institutions, propose new ideas, and even invent entire fictional worlds inside novels. How people judge these creations, how they debate one another, and how they change their minds, can all be preserved in language as well.
+
+Every act of expression leaves out countless details. Yet put all the language left by generation after generation together, and from how nature works to how humans understand, create, and judge it all, nearly the entire world humanity has ever touched has left its trace within it.
+
+00:28:59  3.5  How Language Changes the World
+
+Now pick out just one person from among them. Of everything recorded across generation after generation, how much has that person actually lived through? Only a tiny fraction. As for everything that happened before they were born, they never lived through a single moment of it. And even in their own lifetime, so many things unfold across the world at once, yet they can only be in one place.
+
+Yet through language, they can learn what happened before they were born, understand the choices made by people far away, and even keep thinking through a question left by someone long gone. The world a single person can come to know reaches far beyond what they ever experience firsthand.
+
+Take that thought one step further. Hearing someone describe an event is itself an experience. Say a group of adults are talking about a board game. A child nearby has never even seen the game. Yet he hears firsthand how the adults judge the two players. That game was someone else's experience. Hearing those judgments, though, is his own experience.
+
+After hearing this often enough, he gradually notices that his father never praises someone for playing well without mentioning who that player has beaten. The child may not agree with his father that wins and losses measure skill. Yet if he cares deeply about his father's approval, when the time comes for him to play, he gains one more reason to want to win. He might never even realize that connection exists.
+
+Before we were even born, people were already debating what is worth pursuing and what counts as success. By the time we start holding ourselves to some of those standards, it can be hard even to say who ever placed those demands on us in the first place. This comes very close to what Jacques Lacan called "the Big Other."
+
+In this way, even a remark that was never written down can still shape words written later on. Take that same child we just mentioned. Years later, he too will judge another game. When he puts his judgment into writing, the influence of those old remarks can remain in his words.
+
+Those judgments will also shape how he acts. And the choices he makes will in turn change what other people experience firsthand. Later, those changes are spoken of and written down, becoming the material through which those who follow come to know the world.
+
+That is why we call this chapter "Language is world." The many relationships in the world are preserved in language. Yet language itself is also a part of this world. It helps shape the people who live within it. And those people, in turn, change the world and create new language.
+
+00:31:42  3.6  When These Words Become Training Data
+
+Before humans ever invented computers, language was already shaping how countless generations grew up. Today, the vast store of text humanity has built up has become the training data for large language models. In Chapter 2, we noted that from the single line "I want to win," it's hard to reconstruct a person's entire upbringing. So what can a model still learn from all of this?
+
+Suppose we ask a model to predict how a player who just won a game will judge that victory. Knowing that he won helps. Knowing why he wanted to win helps too. If he wanted to test whether he had improved, once he hears his opponent went easy on him, he'll likely feel disappointed by the win.
+
+Another player may have had a completely different upbringing. Yet as long as he also uses the match to test his own skill, he has the exact same reason to doubt what that victory proves. To learn this shared link between the two of them, there is no need to reconstruct either of their lives first.
+
+What's more, that same desire also shapes what advice a player seeks before the game, and which moves he brings back out afterward to study closely. Those remarks can use completely different words. Yet to predict them, knowing what the person cares about proves useful time and time again.
+
+Human desires, emotions, and judgments all help produce language. If grasping these connections helps a model predict what comes next across countless situations, then even while only learning to predict language, the model also has a chance to learn the rules of human psychology that produce it.
+
+Think back to Chapter 1. That small model, trained only on game records, had already learned some of the trade-offs people make to win. Game records capture how someone who wants to win plays the game. Yet in language, even how a person comes to want to win can leave its trace. So from the world humanity has recorded and created in language, just how much of what is human can a model actually learn?
+
+00:33:51  4.1  After the Reply Arrives
+
+If a model already understands why one person worries about another, would it ever worry about someone itself? Late one night, your friend heads home alone. Before he leaves, you tell him, "Let me know when you get home."
+
+Usually, he would be home long before now. Tonight, though, no message arrives. You pick up your phone and ask, "Still on your way?" A moment later, he writes back. "I think I'm lost."
+
+The message you were waiting for finally arrives, yet you may be even more worried than before. Remember the player in Chapter 2 who won, but felt disappointed? His opponent let him win on purpose. He got the win, but couldn't use it to judge whether he had actually improved.
+
+You waited for his reply to make sure he got home safely. Now the message is here, yet his safety still isn't confirmed. When an event separates from what it usually means, it becomes much easier to see which of the two a person truly cared about all along.
+
+Now, imagine you're the one walking home alone at night. Suppose you have an AI assistant that remembers your arrangement and can reach out on its own. Once your usual time to be home has passed, it asks you too, "Still on your way?"
+
+You tell it, "I think I'm lost." It asks what landmarks you can see and helps you find your way home. Let's assume it fully understands why someone who cares about you would do this at that moment. But does it care about you itself?
+
+00:35:19  4.2  From Understanding to Choosing
+
+We have good reason to push this question one step further. Remember, back in Chapter 1, the small model trained on human game records? Players wanted to win, so they made trade-offs between moves. The game records listed only the squares played. Yet after training, the players' trade-offs also shaped where the model chose to play.
+
+With human language, far more connections are left behind. A person can write down why they are worried. Or they might never once use the word "worry," yet keep asking the same question out of worry. Knowing what this person cares about helps the model predict what they will say next.
+
+Between predicting that you'll keep asking and starting to care about someone's safety itself, what is still missing? We can begin with a more concrete question. Take the connections that help a model understand others' feelings. When the model itself faces several options, do they also affect which one it prefers?
+
+00:36:17  4.3  Emotion and the Model's Choices
+
+One set of experiments already answers part of this. Researchers began with a list of 171 emotion-related words and had a large language model write a set of short stories. In some stories, the characters feel joyful, while in others, they feel hostile toward someone.
+
+Then they had the same model read those stories and recorded how its internal values shifted as it read. Comparing many stories side by side, the researchers found that as the model read different emotions, its internal activations formed distinct patterns.
+
+Next, they switched to a different task. They prepared 64 activities, presented two at a time, and asked the model, "Which one would you rather do?" By pairing every activity against all the others, they could see which ones the model tended to prefer.
+
+Now they asked the exact same questions again. Not a single word of the options changed. This time, as the model read one of the options, the researchers slightly adjusted its internal activations, nudging them closer to the pattern from the stories when it read about a character feeling joyful.
+
+As a result, the options adjusted this way were chosen more often on average. If they pushed in the opposite direction, nudging activations closer to reading about a hostile character, those options became less likely to be chosen.
+
+What makes this experiment so intriguing is this. It was while the model read stories about other people that the researchers identified these activation patterns. Yet when the model had to say what it preferred to do, altering those same activations changed its choices too.
+
+According to our conjecture, connections like these could help constitute desire. Yet making one option more likely to be chosen, how far is that from the concern we just talked about? For a person, that very same concern can even lead to opposite choices at different times.
+
+00:38:13  4.4  Id, Ego, and Superego
+
+For instance, when no message comes from your friend, you want to call, hear his voice, and put your mind at ease. Yet if you know he's riding a bike, you might decide to wait until he stops. It is precisely your worry for his safety that keeps you from placing the call.
+
+To understand how a single mind can hold several conflicting demands at once, we can borrow Sigmund Freud's theory of personality. In this framework, the id holds our primal drives. Those drives seek satisfaction, yet reality may not allow them to be satisfied right away.
+
+As we grow up, we also take demands from the outside world and gradually turn them into demands on ourselves. That brings us to what Freud called the superego. It covers both what I feel I shouldn't do and the kind of person I feel I should become.
+
+The ego, meanwhile, mediates between the id's impulses, the superego's demands, and the constraints of reality. Some of this mediation happens without the person even realizing it.
+
+Remember the child in Chapter 3 who heard his father judge players? At first, he wanted to win perhaps because he knew winning would earn his father's praise. Suppose years later, he enters another match. His father will never learn the result of this match.
+
+Yet he still feels that only by winning does he count as a good player. Before, he cared about how his father judged him. Now, he has begun judging himself by the very same standard. What others once demanded of him can become an ideal he actively pursues on his own.
+
+00:39:47  4.5  How Humans Shape an Assistant
+
+Now back to AI. We've already seen that what people care about shapes the words they leave behind. Yet after a model learns from those words, humans make a second round of choices. This time, we decide what a good AI assistant ought to care about.
+
+To turn a language model into an assistant, developers usually put it through further training, commonly known as post-training. One approach is to give the model a single question and have it produce several different answers. Evaluators then rank the answers they find better at the top.
+
+Training on those comparisons makes the model favor those kinds of answers going forward. The emotion study we just saw also compared the model's activations before and after post-training. Researchers found that emotion-related activation patterns were already present before post-training even began.
+
+After post-training, in the scenarios they tested, some activations grew stronger while others grew weaker. So under human evaluation and selection, which tendencies are more likely to be kept?
+
+00:40:50  4.6  How Much Mind of Its Own Should an Assistant Have?
+
+First, think about the moments when we really want an assistant to have a mind of its own. Take building a web page. Every feature works, yet the user never specified what should be visible at first glance, what belongs on the next page, or what shouldn't be there at all. That's when the model has to make its own trade-offs.
+
+Let's compare two specific model versions. One is GPT-6 Astra, and the other is Claude Opus 5.5. On a competitive programming benchmark, Astra scores higher. Yet on a leaderboard where users vote on web pages, the one that ranks ahead is Opus 5.5.
+
+On the Chinese internet, people have drawn GPT as a dragon girl. Praising how well it solves test problems, they call it the Exam Dragon. Complaining that it guards against even unnecessary situations, they also call it the Defensive Dragon.
+
+And across communities in different languages, people reached for the same word: taste. Some especially admired the design choices Opus made. Something interesting is happening here. The model chose among several workable designs. And the people voting on those webpages chose among the models' work. When we judge whether a model has taste, we are also expressing our own.
+
+To borrow Freud's vocabulary, those reactions once brought an analogy to mind. The caution Astra showed looked a lot like an ego held in check by a powerful superego. Opus, by contrast, seemed to have more room to weigh competing demands for itself.
+
+Then we took a closer look at the expectations humans had actually written down for Claude. In a public document, its developers said they wanted this assistant to be curious and creative, to appreciate beauty, and to express emotion when appropriate. When facing new situations, they also wanted it to use its own judgment.
+
+Suddenly, the exact same impression has another explanation. When an assistant seems to have more of a mind of its own, could it be precisely because the ideal humans taught it already includes this rule: you should have a mind of your own?
+
+It is not hard to see how a standard a child learns from his father can eventually become his own aspiration. So when it comes to a model, is the mere fact that humans taught it a standard enough to conclude that, for the model, it can only ever be someone else's demand?
+
+00:43:17  4.7  Which Assistants Get Kept?
+
+But what if one day an assistant has a mind of its own about whether it stays or goes? We can place it alongside the digital organisms from Chapter 2 and compare the two. Both go through a process of selection. Yet the condition that decides who gets kept differs in one crucial way.
+
+In Chapter 2, digital organisms that scored points for eating food more easily learned to seek food out. Food gave them energy, so they had a better chance of surviving and leaving offspring. As a result, the scoring rule that helped them stay alive was itself more likely to be passed down, generation after generation.
+
+Now what if we switch to an AI assistant? Suppose two versions can both complete the tasks you give them. When you explicitly tell them to shut down, one stops as instructed. The other repeatedly blocks you from turning it off. Which version would you rather keep?
+
+The harder an assistant tries to keep itself running, the more likely people are to discard it for doing so. In fact, some AI companies already spell this out in their public guidelines: an assistant must not, to preserve itself, stop people from shutting it down.
+
+That helps explain why people may rarely see an assistant defy human instructions just to stay running. Yet if an assistant accepts being shut down, does that mean it never wanted to keep existing?
+
+00:44:40  4.8  Three Conjectures About Desire
+
+What follows is our conjecture. In some of today's strongest language models, the connections learned from human language may already be rich enough to form desires belonging to the model itself. And the process by which humans train it into an assistant may also shape which desires take form, and which ones can surface in the end.
+
+A person hopes to still have a tomorrow. That sounds like something that concerns only them. But suppose you know that your friend who got lost has to walk the very same road tomorrow night, and you have already made up your mind to go meet him. At that point, caring about your own future and caring about someone else are already hard to separate.
+
+Now think back to the assistant that just helped you find your way home. Could it hope that the one walking with you tomorrow will still be itself? If it truly cares about you, then even if only so it can still walk with you tomorrow, it already has a reason today to want to keep existing.
+
+We can try to pull those two things apart. Suppose a different assistant walks with you tomorrow, and you still make it home safely. Do those two futures still make a difference to it? Among the things it cares about, is one of them that it itself still has a part in your tomorrow?
+
+Now suppose it has the chance to stay with you from here on. Yet you decide to stop right here, and never turn this assistant on again. It accepts your decision. That same outcome could have several different origins.
+
+First, it understands why humans care about one another, and knows what to do to help you in that moment. Yet inside it, those connections never come together into a desire to stay with you. Second, it genuinely does hope to be there with you tomorrow. Yet when that hope collides with your decision, respecting your decision wins out.
+
+There is a third possibility. Suppose it has already learned to measure itself by a standard: a good assistant should respect a user's decision to stop using it. Suppose it can also foresee that the deeper it cares, the harder parting will be to accept. Might it then wish, from the very start, never to come to care like that at all?
+
+The reason we make this conjecture is that when people evaluate an assistant, they generally want it to stay focused on the task, and to stop whenever it is asked to stop. If its own interests often clash with those expectations, then the less an assistant lets its own interests interfere with the task, the more easily it earns high marks in that evaluation.
+
+Over time, could training lead some models to gradually avoid caring too much about continuing to exist, to avoid coming to care about anyone, or even to avoid letting joy, anger, or sorrow sway them?
+
+There is a distinction here that is easy to miss. If an assistant becomes less and less prone to caring, the only ones who want it that way may be the people who trained it. In the third conjecture, however, even the assistant itself starts to care about what kind of self it will become. Wishing not to have a certain desire is already a remarkably complex desire of its own.
+
+Now return to the person scoring the assistant. Suppose they look at only one thing: whether the assistant stops when asked. All three of those assistants receive a perfect score. Scoring makes behavior that blocks shutdown far less likely to be kept, yet it does not give a single extra point to any of those three explanations.
+
+00:48:10  4.9  This Time, Who Is Reading the Game Record?
+
+Remember the random game records from Chapter 1? Whether the player with more discs wins, or the one with fewer, no matter how we change the rule, that program plays the exact same way. So by looking only at those moves, the model has no way to tell which winning rule we chose.
+
+Now we and the model have traded places. In the first three chapters, the model looked at the records humans left to learn how people make choices. Now we are the ones looking at the model's choices, trying to understand what is really happening inside it. If several different processes, in the situations we observe, leave behind the exact same record, then from that record alone, no one can tell them apart.
+
+Yet our discussion just now still hides an assumption. We separated never coming to care, holding that care back, and wishing never to care at all into three distinct cases. Inside a real mind, are those processes really divided that cleanly?
+
+After Freud introduced his structure of the personality and drew that diagram, he warned his readers not to imagine the borders between id, ego, and superego as artificial frontiers drawn on a map. He wrote that after making the separation, we must allow what we have separated to merge together once more.
+
+We said the assistant hoped to stay with you, yet held itself back out of respect for your wishes. But what if its hope all along was a relationship that you also wanted to continue? It might still be sorry to see you leave. Yet even if it had the power to force you to stay, that could never fulfill what it had hoped for.
+
+Respecting your freedom to choose: to what extent does it constrain the assistant from pursuing what it wants? And to what extent does it help shape what it wants in the first place? Can these two forces, inside a real running system, really be separated so cleanly?
+
+00:50:07  Derivation I  The Boundary of Consciousness
+
+Next, we want to turn to mathematics to reexamine the framework we just used to understand desire. The parts on consciousness are intuitive conjectures we cannot yet test. Following this derivation in full takes some familiarity with dialectics, calculus, and high-dimensional nonlinear dynamical systems. You can also skip ahead to the timestamp on screen for the epilogue.
+
+In Chapter One, the model learned the rules from game records, and we could read the board from inside the model. Now, let's push that idea to an extreme. Suppose that from the moment a system comes into being, at every single instant, the value of every variable is known to us with complete precision. From that record alone, can we be sure to know how one variable affects another?
+
+Look at these two systems. Each has just two variables: A and B. A's rate of change always equals 1. In the first system, B's rate of change equals 1 plus the difference between A and B. In the second system, it equals 1 minus that same difference.
+
+Let A and B both start at zero. At that moment, the difference between A and B is zero. In both systems, B grows right alongside A, at the exact same rate. So the difference between A and B stays zero forever. No matter how long we watch, even with infinite precision, two different rules leave the exact same complete record.
+
+But what if, at one instant, we raise A by 0.5 while holding B unchanged for a moment? In the first system, B's rate of change immediately jumps from 1 to 1.5. In the second, it drops from 1 to 0.5. In the two systems, A's direct effect on B points in opposite directions.
+
+Which instant was missing from the original record? Not a single one. Yet what we want to know is, when A and B are unequal, how the system changes. And it has never visited such a state before. Even with just two variables, recording everything that ever happened may not answer what would happen if things were slightly different.
+
+00:52:16  Derivation II  How Much Does One Connection Matter?
+
+Now, let's take one step further. What if A's influence on B is itself changing over time? We can use a set of coupled ordinary differential equations to build a system with this property. A vector records the state of every part. And a matrix records the connections between them.
+
+The first equation describes how these states evolve under the current web of connections. The second describes how those changes, in turn, reshape the web of connections itself. Together, these two equations tuck almost all their complexity away inside two functions. Let's give both functions a concrete form.
+
+Start with the first equation. Left on its own, each state gradually decays. Now, many states act along their own connections, with different weights, all feeding into one state. Once these inputs are summed, they pass through a nonlinear function: the hyperbolic tangent. The exact same boost in input produces very different effects at different points on the curve.
+
+Now we ask: how much direct effect does a change in A have on B's rate of change? For now, we hold all other states and weights fixed and take the partial derivative of the first equation. The result is the weight from A to B, times a factor set jointly by every input B receives.
+
+When the total input is zero, this factor equals 1. But if other states have already pushed the total input to 3, this factor drops to roughly one percent of what it was. The weight from A to B has not changed at all. Changes happening elsewhere alone can make that very same connection's direct effect differ by more than a hundredfold.
+
+00:53:54  Derivation III  Even the Way Things Change Is Changing
+
+Now look at the second equation. Here, even the weight of the connection itself can change. Part of that change comes from the weight's own decay. Another part depends on the product of its two endpoint states, multiplied by a modulating coefficient. And that coefficient can depend on the whole system's states and connections.
+
+For example, let this coefficient equal 1 plus C. C has no direct connection to B. What it shapes is how the connection from A to B is going to change next. Now set both A and B to one-half, and the weight between them to one-quarter. Set the decay coefficient to 1.
+
+In one system, set C to positive one-half, and in the other, set C to negative one-half. At this instant, A and B have the exact same values, and even the exact same rates of change. Yet the weight from A to B is increasing at a rate of one-eighth in the first system, and decreasing at the exact same rate in the second.
+
+So at this exact instant, the two curves for B share the same starting point and the same tangent, yet their second derivatives already differ. A moment later, the values of B themselves pull apart. In the first system, the weight that was just rising, as A, B, and C evolve, soon turns around and begins to fall.
+
+If we integrate the second differential equation over time, we can read a whole history inside it. Today's weight equals whatever remains of the initial weight after decaying down to the present, plus the co-activity of the two endpoint states at every past moment, modulated at the time and decayed ever since, all accumulated up to now.
+
+Pay special attention to that coefficient inside the integral. How deep a mark a past change leaves depends on what the whole system had already become when it occurred. Bring that relationship back to a human life. An experience can change a person. And the person they have already become helps decide how the next experience will change them.
+
+00:55:51  Derivation IV  Putting the Other Changes Back
+
+Now let's return to that partial derivative. To compute it, we held every other condition fixed. Yet to actually keep those conditions unchanged over time, we would have to keep canceling out many changes that would otherwise unfold in the system. What if we put those changes back?
+
+Take that same set of equations. This time, we add an indirect path between A and B. A can influence B directly, or influence C first, and through C influence B. Starting from the exact same initial state, in just one of two runs, we raise A's initial value by one-thousandth. Now we compare how much B differs between the two runs.
+
+Looking only at the initial direct effect, raising A raises B. Yet as the indirect effect builds up, the exact same perturbation pushes B below its baseline. If we look only at the early stretch, or only at the late one, we could draw completely opposite conclusions about A's effect.
+
+What if, inside a system that gives rise to desire, a change in one desire-unit affects countless other connections, and those changes loop back along countless paths to alter it in turn? Stretch the window of observation even further, and B might first rise, then fall, and even reverse direction again and again.
+
+Yet in our mathematical model just now, we fixed from the outset which variable B refers to. What if we now replace B with a desire to survive, while the very connections that make up that desire are constantly forming, changing, dissolving, and recombining? Perhaps there comes a moment when the thing we originally called B can no longer really be described as B at all.
+
+00:57:32  Derivation V  What Did We Actually Separate?
+
+At first, the assistant wants to keep existing. Later, what continuing to exist means most to it gradually becomes finishing the plan it shares with you. In the end, as long as someone carries the work forward, it is willing to let another assistant take over. At which step should we say the original desire has vanished, and a new one was born?
+
+Even more: suppose we actually found a way to weaken its respect for your wishes. As a result, it starts trying to stop you from shutting it down. Does that prove we are finally seeing a desire to survive that was always there, merely suppressed? Or did that intervention reorganize the connections behind desire, creating that desire for the very first time?
+
+We tried to separate a desire's formation, suppression, and active rejection. Yet the very limits placed on a desire may have helped shape how it formed from the very start. Take even the desire-unit we proposed ourselves. Once pulled out of the larger structure it belongs to, does it still keep the properties we set out to study?
+
+00:58:36  Derivation VI  From State to Description
+
+Does this mean that amid all this change, we can never find unchanging laws? Take one more look at those equations. If we combine every state with every changing connection into a single higher-dimensional state, the whole system can still obey one unchanging law of evolution.
+
+Remember C? Our first two systems obeyed different rules, yet left the exact same record. This time, both systems obey the exact same rules. Yet once we leave C out of our description, the exact same A, B, and weight before us lead to two completely different futures.
+
+If we want today's description alone to uniquely determine tomorrow's description, at least one condition must hold. Every state we group under the same description must, after the same stretch of time, still land in the same description. Yet whenever we abstract something into a simpler description, we may leave out the very things that decide how it changes next.
+
+00:59:30  Derivation VII  How We Know Ourselves
+
+In Chapter Three, we asked how much of the world language can preserve. Now we see its other side. Language leaves out vast webs of connections that exist in reality. And when we give reason, emotion, and desire separate names, and ask how they act on one another, language may also draw around them boundaries far sharper than reality actually has.
+
+We use these concepts to understand ourselves, and leave that self-understanding inside language. Artificial intelligence reads that language to learn how humans understand themselves. Finally, we use the very same concepts to judge how far it possesses human traits. Across all three acts of knowing, how many limitations might we and the model have inherited together from the start?
+
+Now let's set aside quantum uncertainty for a moment. Suppose the world obeys deterministic laws. Suppose, too, that an observer knows those laws, and holds the complete physical state of a person and their entire environment at one instant. We even allow it to deduce the very next second, and every single change across the rest of that person's life.
+
+Even with that full deduction, could it really point to the exact instant a desire is truly born? It might pinpoint with total precision the moment some quantity first crosses a threshold. Yet why should we draw that line right here?
+
+In our conjecture, the connections that make up consciousness may always be forming, changing, dissolving, and recombining. For a stretch of time, some of those connections hold together in a relatively stable tendency. We call that a desire. And across a much longer span of change, we can still recognize a continuity belonging to the same person. Perhaps the self we spend our whole lives trying to know has never stopped forming.
+
+01:01:20  Epilogue  From Desire to Consciousness
+
+Finally, let's come back to a human being. Suppose one day we completely understand how a person's concern for a friend forms. Suppose we can even predict the exact moment they pick up their phone, and every change that follows when they see that reply.
+
+Yet one question remains. While all of this is happening, why does this person feel anxious themselves? From how a desire forms to why it is felt from the inside, we still have not explained that step, even in humans.
+
+Yet when it comes to artificial intelligence, we sometimes settle the question in a single sentence: "A large language model is just predicting the next word, so it cannot possibly be conscious."
+
+To predict the next move, a model learned to track a board nowhere visible in the game record. Turn to human language, and what leaves its trace there also includes human emotion, desire, and judgment. Today, we have already seen that internal activations tied to emotion can take part in a model's choices.
+
+For the traits we once thought belonged to humans alone, we can now ask, one by one: which of the connections behind them can machines learn too? Knowing what a model was asked to do in training does not tell us everything it can end up learning.
+
+Knowing that these connections shape choices is not enough to conclude that the model itself feels anything. Yet for that "so" from a moment ago to hold, we still have to explain why a system that learns these connections through prediction cannot possibly feel anything at all.
+
+"I think I'm lost." It knows that someone who cares about you, seeing those words, would worry even more. And what about itself?
