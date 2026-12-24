@@ -8,6 +8,7 @@ Companion index, source bibliography, subtitles, and full transcript for the 63-
 ## Files Included
 
 - [`index.html`](index.html) — Interactive Knowledge Credits & timestamped paper index (links directly to exact timestamps on YouTube).
+- [`essay.html`](essay.html) — Full 13,500-word companion essay (*Whose Goal Is "Predicting the Next Word"?*) with native MathML equations, 42 matched Othello-GPT endgame records, and downloadable CSV dataset.
 - [`Film.txt`](Film.txt) — Full English transcript with chapter timestamps.
 - [`Film.srt`](Film.srt) / [`Film.en.vtt`](Film.en.vtt) — Timed English subtitles.
 - [`Knowledge.png`](Knowledge.png) — High-resolution Knowledge Credits still (1920×1080).
